@@ -657,6 +657,30 @@ input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none;display
 
 /* update 11 */
 /* update 12 */
+/* update 16: Reorder mode (handles only while reordering), + Log button, plant box spacing, Select pill */
+.grip{display:none!important}
+.reord .grip{display:inline-flex!important}
+.reord .xph .binb,.reord .lbtns .ib2{display:none}
+.reord .xp2>:not(.xph):not(.pblk){display:none}
+.reord .xp2 .selp{margin-bottom:4px;cursor:default}
+.reord #k-addplant,.reord #g-addplant,.reord .sva,.reord .tlall,.reord .tlist~#k-xp,.reord .tlist~#g-xp{display:none}
+.reord .tlist{margin-left:0;max-height:none}
+.reord .pfl{display:none}
+.tlh.rl{justify-content:space-between;padding-left:30px}
+.tlh.rl.solo{padding-left:0}
+.reord .tlh.rl{padding-left:0}
+.rlink{display:inline-flex;align-items:center;gap:5px}
+.rlink .mg{display:inline-flex;flex-direction:column;gap:2px}.rlink .mg i{display:block;width:12px;height:1.6px;border-radius:2px;background:currentColor}
+.rlh{margin:0 0 2px}
+.xp2 .selp{margin-bottom:2px}
+.xp2>.lnk{margin-top:2px;margin-bottom:0}
+.xp2>.field{margin-bottom:0}
+.xp2 .tick{margin-bottom:0}
+.xp2{padding-bottom:8px}
+.fs-plant>#k-addplant,.fs-plant>#g-addplant{margin-top:12px}
+#k-addlog{background:var(--logc);color:var(--logc-ink);border:0;border-radius:8px;padding:7px 14px;font-weight:600;font-size:14px;min-height:0}
+.selpill{display:inline-flex;align-items:center;border:1px solid color-mix(in srgb,var(--muted) 55%,transparent);border-radius:999px;min-height:26px;padding:0 12px;font:inherit;font-size:12.5px;font-weight:600;color:var(--muted);background:none;cursor:pointer;flex:none;margin-right:auto}
+.selpill.on{background:color-mix(in srgb,var(--muted) 12%,transparent)}
 /* update 15: drag handle (BB16), Plant 1 box (b108 v2), facts nav (BB8), counts badge (BB17) */
 .grip{display:inline-flex;flex-direction:column;justify-content:center;gap:3px;width:34px;height:34px;flex:none;align-items:center;cursor:grab;touch-action:none;margin-left:auto;border-radius:8px;-webkit-user-select:none;user-select:none}
 .grip i{display:block;width:16px;height:2px;border-radius:2px;background:color-mix(in srgb,var(--muted) 80%,transparent)}
@@ -1796,11 +1820,14 @@ function taskLabel(id,yy){var t=S.tasks[id];if(!t)return id;var who=t.name?(t.na
 function planFromLog(lid,d,done){var y=ydate(d.date)||CUR,db={},ds=ldates(d);if(done!==false)db[y]={date:ds[ds.length-1]||d.date||'',logId:lid};var o={place:d.place||'',no:d.no||'',name:d.name||'',month:parseInt((d.date||'').slice(5,7),10)||0,task:d.event,season:'',details:d.details||'',repeat:1,startYear:y,doneBy:db,createdAt:Date.now()};if(d.plants&&d.plants.length>1)o.plants=d.plants.map(pcp);if(d.events&&d.events.length>1)o.tasks=d.events.slice();return o}
 /* K1: "Save as" once a 2nd plant is added (tasks start on Separate, logs on One entry) */
 /* E6: an entry with several plants (Edit / Merge) shows them as one ticked list; Q5 Select all / Deselect all */
-function tickListHtml(P,ps){return '<div class="tlh"><button type="button" class="vbtn tlall" id="'+P+'-tlall">Deselect all</button></div><div class="gpl tlist">'+ps.map(function(p,i){var id=plantIdFor(p.place,p.no,p.name);if(isAllItem(p)){var cv=coveredBy(p);return '<div class="gpr"><input type="checkbox" class="gxc" data-mp="'+i+'" checked aria-label="Include '+esc(p.name)+'"><span class="num"></span><span class="gpn"><span class="latin gname"><i>'+esc(p.name)+'</i><span class="gall">all</span></span>'+(cv.length?'<span class="gf" role="button" tabindex="0" data-gf="a" data-n="'+cv.length+'">▸ '+cv.length+' plant'+(cv.length>1?'s':'')+'</span>':'')+'</span>'+(p.place?placeChipLight(p.place):'')+'</div>'+(cv.length?'<div class="subg" hidden>'+cv.map(function(c){var cid=plantIdFor(c.place,c.no,c.name);return '<div class="gpr"><span class="num">'+esc(c.no||'')+'</span>'+(cid?'<button type="button" class="gpn" data-open="'+cid+'">'+nameHtml(c.name)+'</button>':'<span class="gpn">'+nameHtml(c.name)+'</span>')+placeChipLight(c.place)+'</div>'}).join('')+'</div>':'')}return '<div class="gpr"><input type="checkbox" class="gxc" data-mp="'+i+'" checked aria-label="Include '+esc(p.name||p.place)+'"><span class="num">'+esc(p.no||'')+'</span>'+(p.name?(id?'<button type="button" class="gpn" data-open="'+id+'">'+nameHtml(p.name)+'</button>':'<span class="gpn">'+nameHtml(p.name)+'</span>'):'<span class="gpn wp">'+(p.place?'⌂ Whole place':'No plant')+'</span>')+(p.place?placeChipLight(p.place):'')+'</div>'}).join('')+'</div>'}
+function tickListHtml(P,ps){REORDK[P]=false;return '<div class="tlh rl">'+(ps.length>1?rlink(P,false):'<span></span>')+'<button type="button" class="vbtn tlall" id="'+P+'-tlall">Deselect all</button></div><div class="gpl tlist">'+ps.map(function(p,i){var id=plantIdFor(p.place,p.no,p.name);if(isAllItem(p)){var cv=coveredBy(p);return '<div class="tli"><div class="gpr"><input type="checkbox" class="gxc" data-mp="'+i+'" checked aria-label="Include '+esc(p.name)+'"><span class="num"></span><span class="gpn"><span class="latin gname"><i>'+esc(p.name)+'</i><span class="gall">all</span></span>'+(cv.length?'<span class="gf" role="button" tabindex="0" data-gf="a" data-n="'+cv.length+'">▸ '+cv.length+' plant'+(cv.length>1?'s':'')+'</span>':'')+'</span>'+(p.place?placeChipLight(p.place):'')+GRIP+'</div>'+(cv.length?'<div class="subg" hidden>'+cv.map(function(c){var cid=plantIdFor(c.place,c.no,c.name);return '<div class="gpr"><span class="num">'+esc(c.no||'')+'</span>'+(cid?'<button type="button" class="gpn" data-open="'+cid+'">'+nameHtml(c.name)+'</button>':'<span class="gpn">'+nameHtml(c.name)+'</span>')+placeChipLight(c.place)+'</div>'}).join('')+'</div>':'')+'</div>'}return '<div class="tli"><div class="gpr"><input type="checkbox" class="gxc" data-mp="'+i+'" checked aria-label="Include '+esc(p.name||p.place)+'"><span class="num">'+esc(p.no||'')+'</span>'+(p.name?(id?'<button type="button" class="gpn" data-open="'+id+'">'+nameHtml(p.name)+'</button>':'<span class="gpn">'+nameHtml(p.name)+'</span>'):'<span class="gpn wp">'+(p.place?'⌂ Whole place':'No plant')+'</span>')+(p.place?placeChipLight(p.place):'')+GRIP+'</div></div>'}).join('')+'</div>'}
 function wireTickList(P,el,onCh){var b=$('#'+P+'-tlall');function lab(){var cs=$$('[data-mp]',el);b.textContent=cs.length&&cs.every(function(c){return c.checked})?'Deselect all':'Select all'}
   $$('[data-mp]',el).forEach(function(c){c.onchange=function(){lab();if(onCh)onCh()}});
   b.onclick=function(){var cs=$$('[data-mp]',el),all=cs.every(function(c){return c.checked});cs.forEach(function(c){c.checked=!all});lab();if(onCh)onCh()};
-  $$('.tlist [data-open]',el).forEach(function(x){x.onclick=function(){openPlant(x.dataset.open)}});lab()}
+  $$('.tlist [data-open]',el).forEach(function(x){x.onclick=function(){openPlant(x.dataset.open)}});lab();
+  var tl=el.querySelector('.tlist');if(tl)wireDrag(tl,'.tli',function(){if(onCh)onCh()})}
+/* ticked list in the order shown (it can be reordered) */
+function tickedInOrder(el,ps){return $$('[data-mp]',el).filter(function(c){return c.checked}).map(function(c){return ps[+c.dataset.mp]})}
 /* BB7: count items (a group counts as one item); n = how many separate tasks / entries */
 function itemsInfo(T){var g={},m=0,pl=0,wp=0;T.forEach(function(x){if(x.grp){if(!g[x.grp]){g[x.grp]=1;m++}}else{m++;if(!x.name)wp++;else if(!isAllItem(x))pl++}});return {m:m,w:pl===m?'plants':(wp===m?'places':'items')}}
 function svaDraw(P,n,noun,val,onCh,ii){var h=$('#'+P+'-sva');if(!h){var a=$('#'+P+'-addplant');if(!a)return;h=document.createElement('div');h.id=P+'-sva';h.className='sva';a.after(h)}
@@ -1834,7 +1861,7 @@ function openLogForm(id,preset){if(!needName())return;
       $$('#g-crows [data-ci]').forEach(function(x){x.oninput=function(){CR[+x.dataset.ci][x.dataset.cf]=x.value;var t=$('#g-tot');if(t)t.outerHTML=totHtml()}});
       $$('#g-crows [data-cr]').forEach(function(x){x.onclick=function(){CR.splice(+x.dataset.cr,1);drawC()}})}
     $('#g-addcrew').onclick=function(){CR.push({n:'',h:''});drawC();var ins=$$('#g-crows [data-cf="n"]');if(ins.length)ins[ins.length-1].focus()};
-    function allTargets(){var t;if(LIST){t=P0.filter(function(p,i){var c=el.querySelector('[data-mp="'+i+'"]');return c&&c.checked});if(gxp)t=t.concat(gxp.vals())}else{var mf=function(){return gmain?gmain.targets():[pickerVals('g')]};t=gxp?gxp.ordered('g',mf):mf()}return t.filter(function(x){return x.name||x.place})}
+    function allTargets(){var t;if(LIST){t=tickedInOrder(el,P0);if(gxp)t=t.concat(gxp.vals())}else{var mf=function(){return gmain?gmain.targets():[pickerVals('g')]};t=gxp?gxp.ordered('g',mf):mf()}return t.filter(function(x){return x.name||x.place})}
     function someOut(){if(LIST)return $$('[data-mp]',el).some(function(c){return !c.checked});return !!(gmain&&gmain.ks.mode==='group'&&gmain.ks.list.some(function(p){return gmain.ks.gx[p.id]}))}
     function linkVals(){var t=allTargets();if(t.length<=1)return {ok:true,pv:t[0]||pickerVals('g')};var gs={};t.forEach(function(x){gs[norm((x.name||'').split(' ')[0])]=1});var k=Object.keys(gs);return k.length===1&&k[0]?{ok:true,pv:{place:'',no:'',name:k[0]},all:t}:{ok:true,pv:t[0],all:t,mixed:true}}
     function candAll(lv,o){var c=planCandidates(Object.assign({},lv.pv,o));if(lv.all)lv.all.forEach(function(x){var d=planCandidates(Object.assign({place:x.place,no:x.no,name:x.name},o));d.same.forEach(function(k){if(c.same.indexOf(k)<0)c.same.push(k)});d.other.forEach(function(k){if(c.other.indexOf(k)<0&&c.same.indexOf(k)<0)c.other.push(k)})});return c}
@@ -1995,7 +2022,7 @@ function extraPlants(host,btn,onChange,withScope,noun){
   var ids=[],scopes={};
   function addRow(v){
     var id='xp'+(++XSEQ),d=document.createElement('div');d.className='xp2';
-    d.dataset.pb=id;d.innerHTML='<div class="xph"><span>Plant '+(ids.length+2)+'</span><button type="button" class="binb xrm" aria-label="Remove this plant" title="Remove">'+ISVG.bin+'</button></div>'+plantBlock(id,v||{})+(withScope?'<button type="button" class="lnk" id="'+id+'-grp" aria-expanded="false">＋ Or link by plant group</button>':'')+(withScope?'<div class="field" id="'+id+'-scopebox" hidden></div>':'');
+    d.dataset.pb=id;d.innerHTML='<div class="xph"><span>Plant '+(ids.length+2)+'</span><button type="button" class="binb xrm" aria-label="Remove this plant" title="Remove">'+ISVG.bin+'</button>'+GRIP+'</div>'+plantBlock(id,v||{})+(withScope?'<button type="button" class="lnk" id="'+id+'-grp" aria-expanded="false">＋ Or link by plant group</button>':'')+(withScope?'<div class="field" id="'+id+'-scopebox" hidden></div>':'');
     host.appendChild(d);ids.push(id);
     function rm(){d.remove();delete scopes[id];ids=ids.filter(function(x){return x!==id});renum();if(onChange)onChange()}
     d._rm=rm;
@@ -2007,7 +2034,8 @@ function extraPlants(host,btn,onChange,withScope,noun){
     if(onChange)onChange();
   }
   function blocks(){return Array.prototype.filter.call(host.children,function(c){return c.classList.contains('xp2')})}
-  function renum(){var bs=blocks(),base=host.querySelector('.xp1')?1:2,one=bs.length<2;bs.forEach(function(b,k){var sp=b.querySelector('.xph>span');if(sp)sp.textContent='Plant '+(k+base);if(b.classList.contains('xp1'))b.querySelector('.xph').hidden=one})}
+  function renum(){var bs=blocks(),base=host.querySelector('.xp1')?1:2,one=bs.length<2;bs.forEach(function(b,k){var sp=b.querySelector('.xph>span');if(sp)sp.textContent='Plant '+(k+base);if(b.classList.contains('xp1'))b.querySelector('.xph').hidden=one});
+    var rl=host.previousElementSibling;if(rl&&rl.classList.contains('rlh')){rl.hidden=one;if(one){var fp=host.closest('.fs-plant');if(fp&&fp.classList.contains('reord')){fp.classList.remove('reord');rl.innerHTML=rlink(rl.querySelector('.rlink').dataset.rk,false)}}}}
   function dropped(){renum();if(onChange)onChange()}
   btn.onclick=function(){addRow()};
   setTimeout(function(){renum();wireDrag(host,'.xp2',dropped)},0);
@@ -2054,9 +2082,9 @@ function wireSelp(P,ks,root,onRemove){var blk=$('#'+P+'-blk'),sp=$('#'+P+'-selp'
     sp.hidden=false;var one=null;if(ks.mode==='pick'&&ks.sel){var sk=Object.keys(ks.sel).filter(function(k){return ks.sel[k]});if(sk.length===1)one=PLANTS.filter(function(x){return x.id===sk[0]})[0]||null}
     var dpl=one?one.place:pl.value,dno=one?one.no:no.value,dnm=one?one.name:nm.value.trim();
     var gpart=ks.mode==='group'&&ks.list&&ks.list.length&&ks.list.some(function(p){return ks.gx[p.id]})?ks.list.filter(function(p){return !ks.gx[p.id]}).length:0;
-    sp.innerHTML=(dpl?placeChip(dpl):'')+(dno?'<span class="num">'+esc(dno)+'</span>':'')+(dnm?(function(){var nv=dnm,id=plantIdFor(dpl,dno,nv),lh=gpart?'<span class="latin gname"><i>'+esc(nv)+'</i><span class="gall">'+gpart+' plant'+(gpart>1?'s':'')+'</span></span>':latinHtml(nv);return id?'<span class="nlink" role="button" tabindex="0" data-popen="'+id+'">'+lh+'</span>':lh})():(npl?'<span class="wp nop">No plant</span>':'<span class="wp">⌂ Whole place</span>'))+GRIP;
+    sp.innerHTML=(dpl?placeChip(dpl):'')+(dno?'<span class="num">'+esc(dno)+'</span>':'')+(dnm?(function(){var nv=dnm,id=plantIdFor(dpl,dno,nv),lh=gpart?'<span class="latin gname"><i>'+esc(nv)+'</i><span class="gall">'+gpart+' plant'+(gpart>1?'s':'')+'</span></span>':latinHtml(nv);return id?'<span class="nlink" role="button" tabindex="0" data-popen="'+id+'">'+lh+'</span>':lh})():(npl?'<span class="wp nop">No plant</span>':'<span class="wp">⌂ Whole place</span>'));
     var lk=sp.querySelector('[data-popen]');if(lk)lk.onclick=function(e){e.stopPropagation();openPlant(lk.dataset.popen)};
-    sp.onclick=function(e){if(e.target.closest('.grip')||e.target.closest('[data-popen]'))return;
+    sp.onclick=function(e){if(e.target.closest('.grip')||e.target.closest('[data-popen]')||sp.closest('.reord'))return;
       /* BB15: the box turns into a typing line with its wording kept; leaving it unchanged puts the choice back */
       var snap={pl:pl.value,no:no.value,nm:nm.value,npl:nm.dataset.noplant,ks:JSON.parse(JSON.stringify(ks,function(k,x){return k==='_redraw'?undefined:x}))},shown=nm.value||(nm.dataset.noplant==='1'?'':pl.value);
       if(ks.mode!=='plant'){ks.mode='plant';ks.init=false;ks.sel={};ks.src=null;ks.onlyPlace=false;try{[pl,no,nm].forEach(function(x){x.disabled=false})}catch(_){}}
@@ -2067,7 +2095,7 @@ function wireSelp(P,ks,root,onRemove){var blk=$('#'+P+'-blk'),sp=$('#'+P+'-selp'
   return upd}
 function moreBox(p){return '<button type="button" class="lnk" id="'+p+'-grp" aria-expanded="false">＋ Or link by plant group</button><div class="field" id="'+p+'-scopebox" hidden></div><div id="'+p+'-xp"></div><button type="button" class="lnk" id="'+p+'-addplant">＋ Add another plant</button>'}
 /* b108 v2: plant 1 sits in a box like plant 2+, so its "Or link by plant group" clearly belongs to it */
-function firstBox(p,v){return '<div id="'+p+'-xp"><div class="xp2 xp1" data-pb="'+p+'"><div class="xph" hidden><span>Plant 1</span><button type="button" class="binb xrm1" aria-label="Remove this plant" title="Remove">'+ISVG.bin+'</button></div>'+plantBlock(p,v)+'<button type="button" class="lnk" id="'+p+'-grp" aria-expanded="false">＋ Or link by plant group</button><div class="field" id="'+p+'-scopebox" hidden></div></div></div><button type="button" class="lnk" id="'+p+'-addplant">＋ Add another plant</button>'}
+function firstBox(p,v){REORDK[p]=false;return '<div class="tlh rl solo rlh" id="'+p+'-rlh" hidden>'+rlink(p,false)+'</div><div id="'+p+'-xp"><div class="xp2 xp1" data-pb="'+p+'"><div class="xph" hidden><span>Plant 1</span><button type="button" class="binb xrm1" aria-label="Remove this plant" title="Remove">'+ISVG.bin+'</button>'+GRIP+'</div>'+plantBlock(p,v)+'<button type="button" class="lnk" id="'+p+'-grp" aria-expanded="false">＋ Or link by plant group</button><div class="field" id="'+p+'-scopebox" hidden></div></div></div><button type="button" class="lnk" id="'+p+'-addplant">＋ Add another plant</button>'}
 document.addEventListener('change',function(e){
   var el=e.target;if(!el||el.tagName!=='SELECT'||el.value!=='other'||!(el.id==='k-year'||el.classList.contains('b-year')))return;
   /* H9: "Other year…" turns the box into a typing box in place */
@@ -2197,7 +2225,7 @@ function openTaskForm(id,preset){if(!needName())return;
     (t?'<div class="edl2"><span>'+(t.editedBy||t.editedAt?'Last edited'+(t.editedBy?' by '+esc(t.editedBy):'')+(t.editedAt?SEP+fmtDate(new Date(t.editedAt).toISOString().slice(0,10)):''):'')+'</span><button type="button" class="lnk" id="k-dup">⧉ Duplicate</button></div>':'')+
     '<div class="acts">'+(t?'<button class="btn danger" id="k-del">Delete</button>':'')+'<button class="btn primary" id="k-save">'+(MGK?'Save merged task':'Save')+'</button></div>';
     var FI=0;
-    function kFacts(){var box=$('#k-facts');if(!box)return;var src=LISTK?P0:(typeof kTargets==='function'&&main?kTargets():[pickerVals('k')]),names=[];
+    function kFacts(){var box=$('#k-facts');if(!box)return;var src=LISTK?$$('[data-mp]',el).map(function(c){return P0[+c.dataset.mp]}):(typeof kTargets==='function'&&main?kTargets():[pickerVals('k')]),names=[];
       (src.length?src:[pickerVals('k')]).forEach(function(x){if(!x||!x.name)return;var nm=isAllItem(x)?((coveredBy(x)[0]||{}).name||''):x.name;if(nm&&factsBox(nm)&&names.indexOf(nm)<0)names.push(nm)});
       if(FI>=names.length)FI=0;var nm0=names[FI],b=nm0?factsBox(nm0):null;
       var nav=names.length>1?'<div class="pfnav"><button type="button" data-fi="-1" aria-label="Previous plant"'+(FI?'':' disabled')+'>‹</button><span class="pfn">'+latinHtml(nm0)+' <span class="r-sub">· '+(FI+1)+' of '+names.length+'</span></span><button type="button" data-fi="1" aria-label="Next plant"'+(FI<names.length-1?'':' disabled')+'>›</button></div>':'';
@@ -2225,7 +2253,7 @@ function openTaskForm(id,preset){if(!needName())return;
     function isGrpT(x){return x&&x.name&&!x.no&&isGroup(x.name)}
     /* Q4 / E1–E7: New and Edit work the same way: plants (or a group) + extra plants → tasks, by "Save as" */
     function kTargets(){var T;
-      if(LISTK)T=P0.filter(function(p,i){var c=el.querySelector('[data-mp="'+i+'"]');return c&&c.checked});
+      if(LISTK)T=tickedInOrder(el,P0);
       else if(ks.mode==='group'&&ks.groups&&ks.groups[ks.gi]&&ks.list.length&&!ks.list.some(function(p){return ks.gx[p.id]})){var pv0=pickerVals('k');T=[{place:(ks.onlyPlace&&pv0.place)?pv0.place:'',no:'',name:ks.groups[ks.gi].name}]}
       else T=null;
       if(T===null)T=kxp?kxp.ordered('k',function(){return main.targets()}):main.targets();
@@ -2295,17 +2323,18 @@ function wireCards(root){
 function typeCount(t){var a=0,b=0;Object.keys(S.tasks).forEach(function(i){if(S.tasks[i].task===t)a++});Object.keys(S.logs).forEach(function(i){if(S.logs[i].event===t)b++});return {tasks:a,logs:b}}
 async function saveTypes(list){return put('settings','taskTypes',{list:list})}
 function openTypes(){
-  SETH.types={u:[],r:[]};
+  SETH.types={u:[],r:[]};REORDK.types=false;
   push('Task list',function(el){
     var list=types(),h='<div class="sethead"><p class="r-sub">The options in the task and log menus. Tap a name to change its dot colour.</p>'+infoBtn('Existing tasks and log entries keep their label if you delete an option. New options start with the next unused colour. The rainbow circle picks any colour.')+shBtns('types')+'</div>';
     var na=list.filter(function(x){return isAtt(x)}).length;
+    h+='<div class="tlh rl solo">'+rlink('types',REORDK.types)+'</div>';
     h+=list.map(function(t,i){var rb=rowBtns(i,list.length,'data-ren',false,stripCol(t),i<na);
       return '<div class="trow" data-ri="'+i+'"><div class="tline"><button class="dotb" data-col="'+i+'" aria-label="Change colour of '+esc(stripCol(t))+'" title="Change colour">'+(taskTag(t)||esc(t))+'</button>'+rb+'</div>'+
       '<div class="pal" id="pal-'+i+'" hidden>'+PALETTE.map(function(p){return '<button type="button" class="pb t-'+p[1]+'" data-pi="'+i+'" data-e="'+p[0]+'" aria-label="'+p[2]+'" title="'+p[2]+'"></button>'}).join('')+'<label class="pb pcustom" title="Custom colour" aria-label="Custom colour"><input type="color" data-pcc="'+i+'" value="'+esc(customOf(t)||'#E0568B')+'"></label></div></div>'}).join('');
     h+='<div class="sec"><div class="field"><label for="t-new">Add an option</label><input class="input" id="t-new" placeholder="e.g. Feeding" autocomplete="off"></div><button class="btn primary" id="t-add">Add</button></div>';
     el.innerHTML=h;
     function saveL(l){shRec('types',{k:'ty',b:list.slice(),a:l.slice()});return saveTypes(l)}
-    var tbox=el.querySelector('.trow')&&el.querySelector('.trow').parentNode;if(tbox)wireDrag(tbox,'.trow',function(rows){saveL(rows.map(function(r){return list[+r.dataset.ri]}))},na);
+    el.classList.toggle('reord',!!REORDK.types);var tbox=el.querySelector('.trow')&&el.querySelector('.trow').parentNode;if(tbox)wireDrag(tbox,'.trow',function(rows){saveL(rows.map(function(r){return list[+r.dataset.ri]}))},na);
     $$('[data-rm]',el).forEach(function(b){b.onclick=function(){
       if(b.dataset.sure!=='1'){b.dataset.sure='1';b.classList.add('sure');b.textContent='Delete?';var cc=typeCount(list[+b.dataset.rm]);if(cc.tasks||cc.logs)toast(cc.tasks+' task'+(cc.tasks===1?'':'s')+' and '+cc.logs+' log'+(cc.logs===1?'':'s')+' use this. They keep their label.');return}
       if(list.length<2){toast('Keep at least one option');return}
@@ -2339,6 +2368,11 @@ async function shDo(kind,d){if(SHBUSY)return;var H=SETH[kind],from=d==='u'?H.u:H
 var ISVG={pen:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>',
  bin:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/></svg>'};
 var GRIP='<span class="grip" role="button" tabindex="0" aria-label="Drag to reorder" title="Drag to reorder"><i></i><i></i><i></i></span>';
+/* update 16: "≡ Reorder" switches a list into reorder mode (handles on the right); "✓ Done" switches back */
+var REORDK={};
+function rlink(k,on){return '<button type="button" class="vbtn rlink" data-rk="'+k+'" aria-pressed="'+!!on+'">'+(on?'✓ Done':'<span class="mg" aria-hidden="true"><i></i><i></i><i></i></span>Reorder')+'</button>'}
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.rlink');if(!b)return;e.preventDefault();var k=b.dataset.rk,on=!REORDK[k];REORDK[k]=on;
+  var box=k==='types'||k==='places'?b.closest('.tlh').parentNode:b.closest('.fs-plant');if(box)box.classList.toggle('reord',on);b.outerHTML=rlink(k,on)},true);
 /* BB16: press the ≡ handle and drag to reorder. Arrows only mean jump to top / bottom. */
 function wireDrag(box,itemSel,onDrop,minIdx){box._drag={sel:itemSel,cb:onDrop,min:minIdx||0};if(box._dragWired)return;box._dragWired=true;
   box.addEventListener('pointerdown',function(e){var g=e.target.closest&&e.target.closest('.grip');if(!g||!box.contains(g))return;var cf=box._drag,it=g.closest(cf.sel);if(!it||it.parentNode!==box)return;e.preventDefault();e.stopPropagation();
@@ -2349,8 +2383,8 @@ function wireDrag(box,itemSel,onDrop,minIdx){box._drag={sel:itemSel,cb:onDrop,mi
       if(pos<cf.min)pos=cf.min;var ref=rest[pos];if(ref){if(it.nextSibling!==ref)box.insertBefore(it,ref)}else{var last=rest[rest.length-1];if(last&&last.nextSibling!==it)last.after(it)}}
     function up(){document.removeEventListener('pointermove',mv);document.removeEventListener('pointerup',up);document.removeEventListener('pointercancel',up);it.classList.remove('dragging');var end=items().indexOf(it);if(end!==start&&cf.cb)cf.cb(items(),start,end)}
     document.addEventListener('pointermove',mv,{passive:false});document.addEventListener('pointerup',up);document.addEventListener('pointercancel',up)},true)}
-function rowBtns(i,len,renAttr,noDel,label,lock){return '<span class="lbtns">'+(lock?'<span class="gripsp"></span>':GRIP)+
-  '<button class="ib2" '+renAttr+'="'+i+'" aria-label="Rename '+esc(label)+'" title="Rename">'+ISVG.pen+'</button><button class="ib2 red" data-rm="'+i+'" aria-label="Delete '+esc(label)+'"'+(noDel?' disabled title="'+noDel+'"':' title="Delete"')+'>'+ISVG.bin+'</button></span>'}
+function rowBtns(i,len,renAttr,noDel,label,lock){return '<span class="lbtns">'+
+  '<button class="ib2" '+renAttr+'="'+i+'" aria-label="Rename '+esc(label)+'" title="Rename">'+ISVG.pen+'</button><button class="ib2 red" data-rm="'+i+'" aria-label="Delete '+esc(label)+'"'+(noDel?' disabled title="'+noDel+'"':' title="Delete"')+'>'+ISVG.bin+'</button>'+(lock?'':GRIP)+'</span>'}
 async function renameType(old,nu){
   var l=types().slice(),i=l.indexOf(old);if(i<0)return false;l[i]=nu;
   if(!(await saveTypes(l)))return false;
@@ -2403,11 +2437,11 @@ var PLACE_PAL=['#D0A4E5','#D2759D','#CE3B5F','#DE7E6C','#FF992A','#FEAD45','#FFC
 function placePal(i,cur,orig){var c=String(cur||'').toUpperCase();return PLACE_PAL.map(function(h){return '<button type="button" class="pb'+(h.toUpperCase()===c?' on':'')+'" style="--dc:'+h+'" data-ppi="'+i+'" data-hex="'+h+'" aria-label="Colour '+h+'"></button>'}).join('')+
   '<label class="pb pcustom" title="Custom colour" aria-label="Custom colour"><input type="color" data-ppc="'+i+'" value="'+esc(cur||'#8FB996')+'"></label>'+
   (orig&&orig.toUpperCase()!==c?'<button type="button" class="btn xs" data-preset2="'+i+'">Reset colour</button>':'')}
-function openPlaces(){
+function openPlaces(){REORDK.places=false;
   SETH.places={u:[],r:[]};
   push('Places',function(el){
     var items=placeList().map(function(x){return {name:x.name,color:x.color,map:x.map,area:x.area||'',note:x.note||''}});
-    var h='<div class="sethead"><span class="r-sub">Places</span>'+infoBtn('Tap a place to change its colour. Edit the map link and “Part of area” under it. '+PARTOF_TIP)+shBtns('places')+'</div>';
+    var h='<div class="sethead"><span class="r-sub">Places</span>'+infoBtn('Tap a place to change its colour. Edit the map link and “Part of area” under it. '+PARTOF_TIP)+shBtns('places')+'</div><div class="tlh rl solo">'+rlink('places',REORDK.places)+'</div>';
     h+=items.map(function(x,i){
       var n=PLANTS.filter(function(p){return p.place===x.name}).length;
       return '<div class="prow pe" data-ri="'+i+'"><div class="plrow2"><button type="button" class="pcb" data-pcol="'+i+'" aria-label="Change colour of '+esc(x.name)+'">'+placeChip(x.name)+'</button><span class="tc r-sub">'+n+'</span>'+rowBtns(i,items.length,'data-pren',n?'Move or delete its plants first':'',x.name)+'</div>'+
@@ -2424,7 +2458,7 @@ function openPlaces(){
     $$('[data-m]',el).forEach(function(c){c.onchange=function(){var l=cl();l[+c.dataset.m].map=c.value.trim();saveL(l)}});
     $$('[data-a]',el).forEach(function(c){c.onchange=function(){var l=cl();l[+c.dataset.a].area=c.value.trim();saveL(l)}});
     $$('[data-pren]',el).forEach(function(b){b.onclick=function(){openRenamePlace(items,+b.dataset.pren)}});
-    var pbx=el.querySelector('.prow.pe')&&el.querySelector('.prow.pe').parentNode;if(pbx)wireDrag(pbx,'.prow.pe',function(rows){var l=cl();saveL(rows.map(function(r){return l[+r.dataset.ri]}))});
+    el.classList.toggle('reord',!!REORDK.places);var pbx=el.querySelector('.prow.pe')&&el.querySelector('.prow.pe').parentNode;if(pbx)wireDrag(pbx,'.prow.pe',function(rows){var l=cl();saveL(rows.map(function(r){return l[+r.dataset.ri]}))});
     $$('[data-rm]',el).forEach(function(b){b.onclick=function(){
       if(b.dataset.sure!=='1'){b.dataset.sure='1';b.classList.add('sure');b.textContent='Delete?';return}
       var l=cl();l.splice(+b.dataset.rm,1);saveL(l).then(function(ok){if(ok)toast('Place deleted',1200)})}});
@@ -2489,10 +2523,10 @@ function groupBar(tab,groupBy,options,extra,left,bare){if(bare){extra='';left=''
   if(SUBOPTS[tab]&&groupBy!=='none')
     h+='<select class="select" id="sb-'+tab+'" aria-label="Then group by"><option value="none">Then: none</option>'+SUBOPTS[tab].filter(function(o){return o[0]!==groupBy&&!(groupBy==='plant'&&(o[0]==='place'||o[0]==='genus'))}).map(function(o){return '<option value="'+o[0]+'"'+(o[0]===cur?' selected':'')+'>Then by '+o[1].toLowerCase()+'</option>'}).join('')+'</select>';
   h+='</span>';
-  var selB=(tab==='plan'||tab==='log')&&ROLE!=='view'?(S.selm===tab?'<button class="vbtn" data-selall="'+tab+'">Select all</button>':'<button class="vbtn" data-selm="'+tab+'">☐ Select</button>'):'';
-  h+=left?'<span class="vrow">'+left+'<span class="vend">'+selB+(extra||''):'<span class="vend">'+selB+(extra||'');
+  var selB=(tab==='plan'||tab==='log')&&ROLE!=='view'?(S.selm===tab?'<button class="selpill on" data-selall="'+tab+'">Select all</button>':'<button class="selpill" data-selm="'+tab+'">☐ Select</button>'):'';
+  if(selB&&!left){h+='<span class="vrow">'+selB+'<span class="vend">'+(extra||'')}else h+=left?'<span class="vrow">'+left+selB+'<span class="vend">'+(extra||''):'<span class="vend">'+(extra||'');
   if(groupBy!=='none'){var ks=S.keys[tab]||[],allClosed=ks.length>0&&ks.every(function(k){return S.coll[k]})&&(tab!=='plan'||(FOLD['plan-att']===false&&FOLD['plan-ns']===false));h+='<button class="vbtn" data-ec="'+(allClosed?'expand':'collapse')+'" data-tab="'+tab+'">'+(allClosed?'▾ Expand all':'▸ Collapse all')+'</button>'}
-  return h+(left?'</span></span>':'</span>')+'</div>';
+  return h+((left||selB)?'</span></span>':'</span>')+'</div>';
 }
 function wireGroups(tab,setGroup){
   var sel=$('#gb-'+tab);if(sel)sel.onchange=function(e){setGroup(e.target.value);renderAll()};
@@ -2780,7 +2814,7 @@ function viewMore(){
   foldSec('m-help','How it works','',
   '<h4>The basics</h4>'+
   '<p><b>Plants</b>: every plant in the garden. Search by any name or a place, or filter by place. Tap a plant to see its details, tasks, log and notes. “In flower” at the top shows what flowers in the chosen seasons.</p>'+
-  '<p><b>Plan</b>: the jobs to do, by month and year. Tick the circle when a job is done this year: it opens “Log from task” with the task’s plants ticked (untick any not done), People × hours and a note; “Tick it done without a log” is there too. “+ Log” under “Logs for this task” on the task does the same without ticking it done. Picking a planned task in a New log with no plants yet fills in its plants. “+ New task” adds one. Search finds common names too.</p>'+
+  '<p><b>Plan</b>: the jobs to do, by month and year. Tick the circle when a job is done this year: it opens “Log from task” with the task’s plants ticked (untick any not done), People × hours and a note; “Tick it done without a log” is there too. The teal “+ Log” next to “Logs for this task” on the task does the same without ticking it done. “☐ Select” (left of the sort line on Plan and Log) starts selecting for Merge or Delete. Picking a planned task in a New log with no plants yet fills in its plants. “+ New task” adds one. Search finds common names too.</p>'+
   '<p><b>Log</b>: the work that was done, with date, job and hours. “+ New log” adds an entry.</p>'+
   '<p><b>More</b>: your name and password, People (managers), Edit places, Edit task list and Download Excel.</p>'+
   '<p><b>Tapping</b>: a coloured place tag with › opens that place’s page. The pin next to it opens the map. An underlined plant name opens the plant. ⓘ shows a short explanation.</p>'+
@@ -2807,7 +2841,7 @@ function viewMore(){
   '<p><b>No plant</b>: for a general job, tap the plant box and choose “No plant” at the top of the list.</p>'+
   '<p><b>First year</b>: a task counts from the year it was first planned; years before that never show it as open.</p>'+
   '<p><b>Group tasks</b> <span class="gname latin">ROSA<span class="gall">all</span></span>: one task for many plants: a whole genus, or one kind everywhere (FUCHSIA \'Riccartonii\'). “Only in [place]” limits it to one place. Ticking “All ROSA (11)” shows its plants with tick boxes: untick any not included (or not done, in a log); “− Hide” folds the list, “＋ Show” opens it. New matching plants join automatically. On cards, “CANNA [all] ▸ 2 plants” opens the plants it covers; plants ticked from a group show under the group name, e.g. “ROSA [2 plants]”.</p>'+
-  '<p><b>Plants and places in a form</b>: every plant sits in its own box (Plant 1, Plant 2 …). Tap a picked box to change it: the wording stays, so a slip never clears it; delete the text to clear it. Press ≡ and drag to change the order; the bin on a box removes that plant. Picking a group from the search (e.g. FICUS all) ticks its group line. A group with some plants unticked reads “WISTERIA [4 plants]”. “Save as” counts items: a group counts as one; “One task for all 6 items” makes one task. With several plants, Plant facts shows one plant at a time: ‹ › steps through them. “Also add it to the Plan?” works for entries with several plants too. Under “Logs for this task”, “2 of 6 items” says how much of the task that entry covered. In the Log, Newest first goes by the last day of an entry. In a merge, each note starts with the plant it came from.</p><p><b>Entries with several plants</b>: a grey count says what the entry holds (“3 items”, “2 plants”, “2 places”). In a list grouped by place, genus or task, an entry shows once in each group it belongs to, with only that group’s plants; “also Planting” names its other job. A group like CANNA [all] shows under every place where its plants grow (“▸ 1 of 3 plants” = the ones in that place); with a place filter on, cards show only that place’s plants. A plant simply named “Rosa” is a plant, not a group: only groups you make get the dashed “all”. The bin removes a line (time line, another task, an added plant); ✕ clears a box.</p>'+
+  '<p><b>Plants and places in a form</b>: every plant sits in its own box (Plant 1, Plant 2 …). Tap a picked box to change it: the wording stays, so a slip never clears it; delete the text to clear it. To change the order, tap “≡ Reorder”: a handle appears on the right of each box or row; press it and drag; tap “✓ Done” when finished. The bin on a box removes that plant. Picking a group from the search (e.g. FICUS all) ticks its group line. A group with some plants unticked reads “WISTERIA [4 plants]”. “Save as” counts items: a group counts as one; “One task for all 6 items” makes one task. With several plants, Plant facts shows one plant at a time: ‹ › steps through them. “Also add it to the Plan?” works for entries with several plants too. Under “Logs for this task”, “2 of 6 items” says how much of the task that entry covered. In the Log, Newest first goes by the last day of an entry. In a merge, each note starts with the plant it came from.</p><p><b>Entries with several plants</b>: a grey count says what the entry holds (“3 items”, “2 plants”, “2 places”). In a list grouped by place, genus or task, an entry shows once in each group it belongs to, with only that group’s plants; “also Planting” names its other job. A group like CANNA [all] shows under every place where its plants grow (“▸ 1 of 3 plants” = the ones in that place); with a place filter on, cards show only that place’s plants. A plant simply named “Rosa” is a plant, not a group: only groups you make get the dashed “all”. The bin removes a line (time line, another task, an added plant); ✕ clears a box.</p>'+
   '<h4>Log</h4>'+
   '<p><b>New log</b>: fields marked <span class="req">*</span> must be filled in; the rest can be left empty. Tap the “Date done” box to open the calendar: tap days to add or remove them, or slide across days to pick a run; “Today” jumps to today. All the days stay in one entry (shown like “13, 15–18 Jul 2026”). Plants added with “＋ Add another plant” are saved together as ONE entry, shown in the Log as “ROSA [3 plants]” or “[5 plants]” with the names under it; searching any of its plants, or filtering by any of its places, finds it. Tap “Job done” to choose one job or several done together (shown “Watering +1”).</p>'+
   '<p><b>Time</b>: one line per group of workers, “2 people × 2 h”; “＋ Add more people” adds a line (e.g. 1 more person for 1 h). An empty people box counts as 1. The total is worked out for you; empty boxes save as “No time given”.</p>'+
@@ -2823,8 +2857,8 @@ function viewMore(){
   '<p><b>Codes and names</b>: the view code lets you search and read. The edit code plus your name lets you make changes; your name goes on each one (“Last edited by …”). Set a password for your name (More > Set a password) to keep the name for yourself and get a private My note on each plant. Sign out forgets your name on this phone.</p>'+
   '<p><b>Forgot your password?</b> A manager or the admin resets it in More > People and gives you a temporary one; you choose your own at the next sign-in. Your My notes are kept. After 5 wrong tries the name is locked for 5 minutes.</p>'+
   '<p><b>My note</b>: a private note on each plant, only for you. Nobody else sees it in the app, managers included.</p>'+
-  '<p><b>Edit places</b>: tap a place to change its colour (it asks first, and “Reset colour” goes back to the original). Press ≡ and drag to reorder, the pencil renames (every plant, task and log follows), the bin deletes a place only when no plants are in it. Map link and “Part of area” are under each place: places in the same area fold together in the lists. Place colours come from the original garden plan, so a change asks first and can be reset. The arrows at the top undo or redo.</p>'+
-  '<p><b>Edit task list</b>: tap a task to change its dot colour (the rainbow circle picks any colour). Press ≡ and drag to reorder, pencil renames, bin deletes. The arrows at the top undo or redo.</p>'+
+  '<p><b>Edit places</b>: tap a place to change its colour (it asks first, and “Reset colour” goes back to the original). “≡ Reorder” shows a handle on each place to drag, the pencil renames (every plant, task and log follows), the bin deletes a place only when no plants are in it. Map link and “Part of area” are under each place: places in the same area fold together in the lists. Place colours come from the original garden plan, so a change asks first and can be reset. The arrows at the top undo or redo.</p>'+
+  '<p><b>Edit task list</b>: tap a task to change its dot colour (the rainbow circle picks any colour). “≡ Reorder” shows a handle on each row to drag (Attention stays first), “✓ Done” ends it; the pencil renames, the bin deletes. The arrows at the top undo or redo.</p>'+
   '<p><b>Download Excel</b>: one file like the original Excel: Master Plant plan (with Still there? and your own My note), Garden Planner (with a Task ID), Garden logger (with People × hours and the planned task’s ID), Log history and Places. Other people’s My notes, passwords and map links are never included. If the Sheet is busy saving, wait a minute and try again.</p>'+
   '<h4>General</h4>'+
   '<p><b>Scrolling</b>: the filters fold away as you scroll down and a slim bar shows the group you are in. Tap it to jump to another group; ↓ and ↑ jump to the end or start. In flower, the bar also keeps the seasons and List / Calendar.</p>'+
