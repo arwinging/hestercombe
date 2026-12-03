@@ -432,7 +432,7 @@ input:not([type=checkbox]):not([type=radio]):not([type=color]):not([type=range])
 .yin::placeholder{color:inherit;opacity:.55}.yin{width:120px;font-size:30px!important;font-weight:700;text-align:center;background:rgba(255,255,255,.18);border:0;border-bottom:2px solid currentColor;color:inherit;padding:0;border-radius:4px;font-family:inherit;margin:0 auto}.yearbar .yv span .yg{display:inline-block;width:14px}
 .attsec>summary{list-style:none;cursor:pointer}.attsec>summary::-webkit-details-marker{display:none}.attsec .atth{border-bottom:0;padding:8px 2px}.attsec[open]>summary.atth{border-bottom:1px solid var(--line)}.attsec .ftl{display:inline-flex;align-items:center;gap:8px}.attsec .chev{flex:none}.attsec.ns{border-color:color-mix(in srgb,var(--accent) 30%,var(--line));background:color-mix(in srgb,var(--accent) 5%,var(--surface))}.nstag{font-weight:700}
 .pli{display:flex;flex-direction:column;gap:1px;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:9px 2px;font:inherit;color:inherit;cursor:pointer}.pli .pl1{display:flex;align-items:center;flex-wrap:wrap;gap:0 4px;min-width:0}.pli .pl2,.pli .pl3{padding-left:15px;font-size:13.5px}.pli .pl2{color:var(--muted)}.pli .pl3{font-size:14px;overflow-wrap:anywhere;white-space:pre-wrap}
-.pli.lg{display:grid;grid-template-columns:1.6em minmax(0,1fr);column-gap:.4em;row-gap:1px}.pli.lg .dd{text-align:right;color:var(--muted);font-size:13.5px;font-variant-numeric:tabular-nums;align-self:center}.pli.lg .dm{color:var(--muted);font-size:13.5px}.pli.lg .pl3{grid-column:2;padding-left:0}
+.pli.lg{display:grid;grid-template-columns:3.6em minmax(0,1fr);column-gap:.4em;row-gap:0;align-items:baseline}.pli.lg .dd{text-align:left;color:var(--muted);font-size:13.5px;font-variant-numeric:tabular-nums;align-self:baseline}.pli.lg .dm{color:var(--muted);font-size:13.5px}.pli.lg .pl3{grid-column:2;padding-left:0}
 .seeall{background:none;border:0;color:var(--muted);font:inherit;font-weight:600;text-decoration:underline;padding:10px 2px;cursor:pointer}
 .hid{display:none!important}.sr{position:absolute;left:-9999px;width:1px;overflow:hidden}.pblk.sel>.nfield{display:none}
 .lnk{display:block;background:none;border:0;padding:5px 0;margin:0;font:inherit;font-size:14px;color:var(--muted);text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--muted) 40%,transparent);text-align:left;cursor:pointer;min-height:34px}
@@ -570,7 +570,8 @@ body.mapfull .mapv,body.mapmode .mapv{height:calc(100vh - 150px - env(safe-area-
 .dd.td{box-shadow:inset 0 0 0 1px var(--muted)}
 .dd.on{background:var(--logc);color:var(--logc-ink);font-weight:600}
 .dd.on.jl{border-top-left-radius:0;border-bottom-left-radius:0}.dd.on.jr{border-top-right-radius:0;border-bottom-right-radius:0}
-.le-d{white-space:normal}
+.le-d{white-space:normal;width:6.4em;flex:0 0 6.4em;display:flex;flex-direction:column;align-items:flex-start;gap:4px}
+.le-d .pill{font-size:12px;margin:0}
 /* log form: whole task done? (question, box on the right) */
 .lnk.sm{font-size:13px;min-height:0;padding:4px 0 2px;align-self:flex-start}
 .finq{display:flex;align-items:center;justify-content:flex-start;gap:10px;margin-top:6px;padding:2px;font-size:14px;font-weight:600;color:var(--ink);cursor:pointer}
@@ -732,6 +733,24 @@ input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none;display
 .fcw{display:flex;align-items:center;gap:8px}.fdotb{width:26px;height:26px;border-radius:50%;border:2px solid var(--surface);box-shadow:0 0 0 1px var(--line);background:#C9CEC9;flex:none;padding:0;cursor:pointer}
 .fch{font-size:13px;margin-top:4px}.fmon{display:flex;gap:3px}.fmon button{flex:1;min-width:0;height:30px;border-radius:7px;border:1px solid var(--line);font:inherit;font-size:13px;font-weight:600;background:var(--surface);color:var(--muted);padding:0}
 .fmon button[aria-pressed="true"]{background:var(--fmc,#9DBB7A);border-color:var(--fmc,#9DBB7A);color:#fff}.fapp{font-size:13px;margin-top:2px}.fpal{padding-top:10px}
+
+/* update 17 */
+.tlh.rl:not(.solo){padding:0 13px;margin:6px 0 4px}
+.tlh.rl:not(.solo) .vbtn{font-size:12.5px;font-weight:500}
+.tlh.rl:not(.solo) .tlall{order:0}
+.tlh.rl:not(.solo) .rlink{order:1;margin-left:auto}
+.gxh{justify-content:flex-start;padding-left:30px;margin:4px 0 0}
+.tick+.gxh{margin-top:-8px}
+.gxh .vbtn{font-size:12.5px;font-weight:500;color:var(--muted)}
+.gxh+.gpl{margin-top:0}
+.hs{color:var(--muted)!important}
+.pfnav.one{justify-content:flex-start}
+.pfnav.one .pfn{text-align:left;padding:0;flex:1}
+.pli.lg .pl1{align-items:baseline}
+.gpl.tlist{margin-left:0}
+.le .le-d{width:6.4em;flex:0 0 6.4em;white-space:normal}
+.pli.lg .dd{height:auto;border-radius:0}
+.tlh.rl:not(.solo)+.gpl{margin-top:0}
 </style>
 
 <div class="wrap" id="app"></div>
@@ -1463,7 +1482,7 @@ function openMap(place){
 function plTaskLine(id){var t=S.tasks[id],bits=[t.month?MON[t.month]:'No month'];if(t.season)bits.push(esc(t.season));bits.push(esc(repLabel(t)));
   return '<button type="button" class="pli" data-task="'+id+'"><span class="pl1">'+tTags(t)+SEP+(t.name?'<span class="latin">'+nameHtml(t.name)+'</span>':'<span class="r-sub">whole place</span>')+'</span><span class="pl2">'+bits.join(SEP)+'</span>'+(t.details?'<span class="pl3">'+esc(t.details)+'</span>':'')+'</button>'}
 function plLogLine(id){var l=S.logs[id],d=String(l.date||''),dd=d.slice(8,10).replace(/^0/,''),mo=MON[parseInt(d.slice(5,7),10)]||'',yr=d.slice(0,4);
-  return '<button type="button" class="pli lg" data-log="'+id+'"><span class="dd">'+esc(dd)+'</span><span class="pl1"><span class="dm">'+esc(mo||d)+(mo&&yr&&+yr!==CUR?' '+esc(yr):'')+'</span>'+SEP+taskTag(l.event)+SEP+(l.name?'<span class="latin">'+nameHtml(l.name)+'</span>':'<span class="r-sub">whole place</span>')+'</span>'+(l.details?'<span class="pl3">'+esc(l.details)+'</span>':'')+'</button>'}
+  return '<button type="button" class="pli lg" data-log="'+id+'"><span class="dd">'+esc(mo?dd+'\u00a0'+mo+(yr&&+yr!==CUR?' '+yr:''):d)+'</span><span class="pl1">'+taskTag(l.event)+SEP+(l.name?'<span class="latin">'+nameHtml(l.name)+'</span>':'<span class="r-sub">whole place</span>')+'</span>'+(l.details?'<span class="pl3">'+esc(l.details)+'</span>':'')+'</button>'}
 function openPlace(name){
   push(name,function(el){
     var x=placeList().by[name]||{name:name,map:'',note:''};
@@ -1691,6 +1710,9 @@ function multiRows(ps,noTag){var K=ps.length>5?4:ps.length;function row(x){retur
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-mx]');if(!b)return;e.preventDefault();e.stopPropagation();var r=b.previousElementSibling;if(!r||!r.classList.contains('mxr'))return;var open=r.hidden;r.hidden=!open;b.innerHTML=open?'<span class="cv">▾</span>Show fewer':'<span class="cv">▸</span>'+b.dataset.mx+' more plants'},true);
 function pcp(x){var o={place:x.place||'',no:x.no||'',name:x.name||''};if(x.grp)o.grp=x.grp;return o}
 function isAllItem(x){return !x.no&&!!x.name&&isGroup(x.name)}
+/* P7: Edit / Merge show plant boxes like New: plants ticked from a group go back into ONE group box (the others unticked) */
+function grpItems(ps){var out=[],by={};ps.forEach(function(x){if(x.grp&&x.name&&!isAllItem(x)){var k=x.grp;if(!by[k]){by[k]={place:'',no:'',name:k,__keep:[]};out.push(by[k])}by[k].__keep.push(x)}else out.push(x)});return out}
+function applyKeep(sc,it){if(!sc||!it||!it.__keep)return;if(sc.ks.mode!=='group')sc.openGroup(it.name,'',true);var kp=it.__keep;(sc.ks.list||[]).forEach(function(p){if(!kp.some(function(k){return k.place===p.place&&String(k.no||'')===String(p.no||'')&&k.name===p.name}))sc.ks.gx[p.id]=true});if(sc.ks._redraw)sc.ks._redraw()}
 function coveredBy(x){return PLANTS.filter(function(p){return entryMatches({place:x.place||'',no:'',name:x.name},p)}).sort(function(a,b){return placeIdx(a.place)-placeIdx(b.place)||noKey(a.no)-noKey(b.no)}).map(function(p){return {place:p.place,no:p.no,name:p.name}})}
 /* b90 v4 / M5: single plants first, then groups (ROSA [2 plants], CANNA [all]), then places */
 function entryItems(ps){var named=ps.filter(function(x){return x.name&&!isAllItem(x)}),gen={};named.forEach(function(x){gen[norm(String(x.name).split(' ')[0])]=1});
@@ -1727,10 +1749,13 @@ function logCard(id,inSheet){
   return '<div class="card"><button class="body" data-log="'+id+'"><span class="l1"><span class="r-sub">'+esc(fmtDates(ldates(l)))+'</span>'+(H.task?'':'<span class="evt">'+jobTags(l)+'</span>')+also+hrsSpan(l)+(linked?'<span class="pill l">✓ Planned</span>':'')+'</span>'+
     (many?'':(inSheet?idrow+(lchip?'<span class="lchip">'+lchip+'</span>':''):'<span class="lrow2">'+idrow+(lchip?'<span class="lchip">'+lchip+'</span>':'')+'</span>'))+(many?ebody(ps,shown,inSheet||H.place):'')+(!many&&!inSheet&&isAllItem(l)?genusSummary(l):'')+(l.details?'<span class="det">'+esc(l.details)+'</span>':'')+'</button></div>';
 }
-function logEntry(id,tot){
-  var l=S.logs[id];if(!l)return '';
+/* P10 (b129 C): fixed date column; a long date wraps (after "–", or before the year); "✓ Planned" sits under the date.
+   P9: no "✓ Planned" inside "Logs for this task" (all of them are planned). o = {tot, inTask} only from the task page. */
+function leDate(t){return esc(t).replace(/(\d) (?=[A-Z][a-z]{2}\b)/g,'$1\u00a0').replace(/ – /g,'\u00a0– ')}
+function logEntry(id,o){
+  var l=S.logs[id];if(!l)return '';o=(o&&typeof o==='object')?o:{};var tot=o.tot|0;
   var linked=l.taskId&&S.tasks[l.taskId],n=lps(l).length,cb=tot>1?itemsInfo(lps(l)).m+' of '+tot+' items':(n>1?countText(lps(l),true):'');
-  return '<button class="le" data-log="'+id+'"><span class="le-d">'+esc(fmtDates(ldates(l)))+'</span><span class="le-b"><span class="evt">'+(hides('log').task&&levs(l).length<2?'':jobTags(l))+(cb?' <span class="cbadge">'+esc(cb)+'</span>':'')+hrsSpan(l)+(linked?' <span class="pill l">✓ Planned</span>':'')+'</span>'+(l.details?'<span class="det">'+esc(l.details)+'</span>':'')+'</span></button>';
+  return '<button class="le" data-log="'+id+'"><span class="le-d"><span>'+leDate(fmtDates(ldates(l)))+'</span>'+(linked&&!o.inTask?'<span class="pill l">✓ Planned</span>':'')+'</span><span class="le-b"><span class="evt">'+(hides('log').task&&levs(l).length<2?'':jobTags(l))+(cb?' <span class="cbadge">'+esc(cb)+'</span>':'')+hrsSpan(l)+'</span>'+(l.details?'<span class="det">'+esc(l.details)+'</span>':'')+'</span></button>';
 }
 /* Dates: one log entry can hold several days. The calendar is built here (no phone date picker), so it works the same on every phone.
    Tap a day to add or remove it; slide across days to pick a run; tap outside to close. */
@@ -1839,10 +1864,10 @@ function jboxHtml(arr,P){P=P||'g';var on=arr.length,segs=arr.map(function(t){var
   return '<div class="fbox jbox'+(on?' on':'')+'" id="'+P+'-jb">'+(on?'<span class="fs">'+segs+'</span>':'')+'<button type="button" class="fb" id="'+P+'-jopen" aria-label="Job done: '+esc(on?arr.map(taskTxt).join(', '):'choose')+'"><span class="ft fsplit"><span class="fn">'+esc(on?taskTxt(arr[0]):'Choose a job')+'</span>'+(on>1?'<span class="fc">+'+(on-1)+'</span>':'')+'</span>'+(on?'':'<span class="fcv">⌄</span>')+'</button>'+(on?'<button type="button" class="fx" id="'+P+'-jx" aria-label="Clear">✕</button>':'')+'</div>'}
 function crewTotal(cr){var t=0,any=false;cr.forEach(function(c){var h=parseFloat(c.h);if(h>0){any=true;t+=(parseFloat(c.n)>0?parseFloat(c.n):1)*h}});return any?r1(t):null}
 function openLogForm(id,preset){if(!needName())return;
-  var l=id?S.logs[id]:null,v=l||preset||{},P0=lps(v),MG=!l&&v.__merge?v.__merge:null,FT=!l&&!MG&&v.__ft&&S.tasks[v.__ft]?v.__ft:null,LIST=!!MG||!!(l&&P0.length>1)||!!(FT&&P0.length>1);
+  var l=id?S.logs[id]:null,v=l||preset||{},P0=lps(v),MG=!l&&v.__merge?v.__merge:null,FT=!l&&!MG&&v.__ft&&S.tasks[v.__ft]?v.__ft:null,LIST=!!(FT&&P0.length>1),PB=LIST?P0:grpItems(P0);
   var FTT=FT?S.tasks[FT]:null,FTB=FT?'<div class="mbanner">From the planned task “'+esc(tjobs(FTT).map(taskTxt).join(' + ')+' · '+(FTT.month?MON[FTT.month]+' ':'')+(v.__ty||CUR))+'”.'+(P0.length>1||isAllItem(P0[0]||{})?' Untick anything not done.':'')+'</div>':'';
   push(l?'Edit log entry':(MG?'Merge '+MG.length+' entries':(FT?'Log from task':'New log')),function(el){
-    el.innerHTML=datesHtml('g')+(LIST?'<div class="fsec fs-plant">'+(MG?'<div class="mbanner">Save replaces the '+MG.length+' entries with this one.</div>':'')+FTB+'<div class="fs-h">Plants and places<span class="req" aria-hidden="true">*</span></div>'+tickListHtml('g',P0)+'<div id="g-xp"></div><button type="button" class="lnk" id="g-addplant">＋ Add another plant</button></div>':'<div class="fsec fs-plant"><div class="fs-h">Plants and places<span class="req" aria-hidden="true">*</span>'+infoBtn('Type a plant or a place. Tap the plant name to open its page. Tap elsewhere in the box to change it (delete the text to clear it). Drag ≡ to change the order. Plants added here are saved together as one log entry.')+'</div>'+FTB+firstBox('g',P0[0])+'</div>')+'<div class="fsec fs-job fs-log"><div class="fs-h">Log</div>'+
+    el.innerHTML=datesHtml('g')+(LIST?'<div class="fsec fs-plant">'+(MG?'<div class="mbanner">Save replaces the '+MG.length+' entries with this one.</div>':'')+FTB+'<div class="fs-h">Plants and places<span class="req" aria-hidden="true">*</span></div>'+tickListHtml('g',P0)+'<div id="g-xp"></div><button type="button" class="lnk" id="g-addplant">＋ Add another plant</button></div>':'<div class="fsec fs-plant"><div class="fs-h">Plants and places<span class="req" aria-hidden="true">*</span>'+infoBtn('Type a plant or a place. Tap the box to change it (delete the text to clear it). Drag ≡ to change the order. Plants added here are saved together as one log entry.')+'</div>'+(MG?'<div class="mbanner">Save replaces the '+MG.length+' entries with this one.</div>':'')+FTB+firstBox('g',PB[0])+'</div>')+'<div class="fsec fs-job fs-log"><div class="fs-h">Log</div>'+
     '<div class="field"><label id="g-jl">Job done<span class="req" aria-hidden="true">*</span></label><div id="g-jhost"></div><div class="errm" id="g-jerr" hidden>Choose a job to save</div><input type="hidden" id="g-event"></div>'+
     '<div class="field" id="g-crew"><label>Time</label><div id="g-crows"></div><button type="button" class="lnk sm2" id="g-addcrew">＋ Add more people</button></div>'+
     '<div class="field" id="g-linkbox"><label for="g-link">Related planned task<button type="button" class="info" aria-label="More information" aria-expanded="false" data-tip="tipg" data-tipel="g-linkhint">i</button></label><select class="select" id="g-link"></select><div class="r-sub" id="g-linkhint" hidden></div><button type="button" class="lnk sm" id="g-openlink" style="display:none">Open the planned task ›</button><label class="finq" id="g-finrow" hidden><span>Whole task done?</span><input type="checkbox" id="g-fin"></label>'+
@@ -1889,10 +1914,10 @@ function openLogForm(id,preset){if(!needName())return;
     wireDates('g',l?(ldates(l).length?ldates(l):[new Date(l.editedAt||l.createdAt||Date.now()).toISOString().slice(0,10)]):(v.dates&&v.dates.length?v.dates:(v.date||todayStr())),true,function(){if($('#g-link'))refreshLinks()});
     if(LIST){wireTickList('g',el,gUpd);gxp=extraPlants($('#g-xp'),$('#g-addplant'),gUpd,true,'log entry');gUpd()}else{
     gmain=plantScope('g',gUpd,!!l,'log entry');var gup=wireSelp('g',gmain.ks,el.querySelector('.fs-plant'));
-    if(P0[0]&&isAllItem(P0[0]))gmain.openGroup(P0[0].name,P0[0].place,!(l||FT));
+    if(PB[0]&&isAllItem(PB[0])){gmain.openGroup(PB[0].name,PB[0].place,!(l||FT)||!!PB[0].__keep);applyKeep(gmain,PB[0])}
     if((l||FT)&&!v.name&&!v.place){var gnm=$('#g-name');gnm.dataset.noplant='1';gnm.dataset.sel='1';gup()}
     gxp=extraPlants($('#g-xp'),$('#g-addplant'),gUpd,true,'log entry');gxp.wireMain('g',gmain);
-    P0.slice(1).forEach(function(x){gxp.add(x)})}
+    PB.slice(1).forEach(function(x){applyKeep(gxp.add(x),x)})}
     drawJ();drawC();
     $('#g-link').addEventListener('change',refreshLinks);
     /* picking a planned task in a New log with no plants yet fills in the task's items */
@@ -1958,7 +1983,7 @@ function idLine(place,no,name,showPlace){if(!no&&!name&&!place)return '<span cla
 function numHtml(no,name){if(!no&&name&&isGroup(name))return '';return '<span class="num">'+esc(no||'–')+'</span>'}
 function latinHtml(name){return isGroup(name)?'<span class="latin gname" title="Group: covers every matching plant">'+nameHtml(name)+'<span class="gall">all</span></span>':'<span class="latin">'+nameHtml(name)+'</span>'}
 function genusSummary(t){
-  if(!isGroup(t.name))return '';
+  if(!isGroup(t.name)||lps(t).length>1)return '';
   var ms=PLANTS.filter(function(p){return entryMatches(t,p)});
   if(!ms.length)return '';
   var by={},order=[];ms.forEach(function(p){if(!by[p.place]){by[p.place]=[];order.push(p.place)}by[p.place].push(p)});
@@ -1970,10 +1995,10 @@ function genusSummary(t){
 function taskLogsHtml(id){
   var ids=Object.keys(S.logs).filter(function(k){return S.logs[k].taskId===id}).sort(function(a,b){return (S.logs[b].date||'').localeCompare(S.logs[a].date||'')});
   var h=r1(ids.reduce(function(a,k){return a+(parseFloat(S.logs[k].hours)||0)},0)),tot=itemsInfo(lps(S.tasks[id]||{})).m;
-  return '<div class="sec"><h3><span>Logs for this task'+(ids.length?' ('+ids.length+(h?' · '+h+' h':'')+')':'')+'</span><button type="button" class="btn sm" id="k-addlog">+ Log</button></h3>'+(ids.length?'<div class="list">'+ids.map(function(k){return logEntry(k,tot)}).join('')+'</div>':'<p class="r-sub">No logs yet.</p>')+'</div>';
+  return '<div class="sec"><h3><span>Logs for this task'+(ids.length?' ('+ids.length+(h?' · '+h+' h':'')+')':'')+'</span><button type="button" class="btn sm" id="k-addlog">+ Log</button></h3>'+(ids.length?'<div class="list">'+ids.map(function(k){return logEntry(k,{tot:tot,inTask:true})}).join('')+'</div>':'<p class="r-sub">No logs yet.</p>')+'</div>';
 }
 function genusPlantsHtml(t){
-  if(!isGroup(t.name))return '';
+  if(!isGroup(t.name)||lps(t).length>1)return '';
   var ms=PLANTS.filter(function(p){return entryMatches(t,p)}).sort(function(a,b){return placeIdx(a.place)-placeIdx(b.place)||noKey(a.no)-noKey(b.no)});
   if(!ms.length)return '';
   return '<div class="sec gcov"><h3><span>Plants this task covers ('+ms.length+')</span></h3><div class="pick" style="margin-left:0;max-height:260px">'+ms.map(function(p){return '<button type="button" class="sug-row" data-open="'+p.id+'"><span class="num">'+esc(p.no||'–')+'</span><span class="latin">'+nameHtml(p.name)+'</span><span class="idsp"></span>'+placeChip(p.place)+'<span class="olink">Open ›</span></button>'}).join('')+'</div></div>';
@@ -2032,6 +2057,7 @@ function extraPlants(host,btn,onChange,withScope,noun){
     $('.xrm',d).onclick=rm;var nmx=$('#'+id+'-name');if(nmx&&!v)nmx.focus();
     renum();wireDrag(host,'.xp2',dropped);
     if(onChange)onChange();
+    return withScope?scopes[id]:null;
   }
   function blocks(){return Array.prototype.filter.call(host.children,function(c){return c.classList.contains('xp2')})}
   function renum(){var bs=blocks(),base=host.querySelector('.xp1')?1:2,one=bs.length<2;bs.forEach(function(b,k){var sp=b.querySelector('.xph>span');if(sp)sp.textContent='Plant '+(k+base);if(b.classList.contains('xp1'))b.querySelector('.xph').hidden=one});
@@ -2082,7 +2108,7 @@ function wireSelp(P,ks,root,onRemove){var blk=$('#'+P+'-blk'),sp=$('#'+P+'-selp'
     sp.hidden=false;var one=null;if(ks.mode==='pick'&&ks.sel){var sk=Object.keys(ks.sel).filter(function(k){return ks.sel[k]});if(sk.length===1)one=PLANTS.filter(function(x){return x.id===sk[0]})[0]||null}
     var dpl=one?one.place:pl.value,dno=one?one.no:no.value,dnm=one?one.name:nm.value.trim();
     var gpart=ks.mode==='group'&&ks.list&&ks.list.length&&ks.list.some(function(p){return ks.gx[p.id]})?ks.list.filter(function(p){return !ks.gx[p.id]}).length:0;
-    sp.innerHTML=(dpl?placeChip(dpl):'')+(dno?'<span class="num">'+esc(dno)+'</span>':'')+(dnm?(function(){var nv=dnm,id=plantIdFor(dpl,dno,nv),lh=gpart?'<span class="latin gname"><i>'+esc(nv)+'</i><span class="gall">'+gpart+' plant'+(gpart>1?'s':'')+'</span></span>':latinHtml(nv);return id?'<span class="nlink" role="button" tabindex="0" data-popen="'+id+'">'+lh+'</span>':lh})():(npl?'<span class="wp nop">No plant</span>':'<span class="wp">⌂ Whole place</span>'));
+    sp.innerHTML=(dpl?placeChip(dpl):'')+(dno?'<span class="num">'+esc(dno)+'</span>':'')+(dnm?(function(){var nv=dnm,id=plantIdFor(dpl,dno,nv),lh=gpart?'<span class="latin gname"><i>'+esc(nv)+'</i><span class="gall">'+gpart+' plant'+(gpart>1?'s':'')+'</span></span>':latinHtml(nv);return lh})():(npl?'<span class="wp nop">No plant</span>':'<span class="wp">⌂ Whole place</span>'));
     var lk=sp.querySelector('[data-popen]');if(lk)lk.onclick=function(e){e.stopPropagation();openPlant(lk.dataset.popen)};
     sp.onclick=function(e){if(e.target.closest('.grip')||e.target.closest('[data-popen]')||sp.closest('.reord'))return;
       /* BB15: the box turns into a typing line with its wording kept; leaving it unchanged puts the choice back */
@@ -2171,7 +2197,7 @@ function plantScope(P,onChange,editing,noun){noun=noun||'task';var LOGM=noun==='
         var nx=on?ks.list.filter(function(p){return ks.gx[p.id]}).length:0;
         var s='<label class="tick"><input type="checkbox" data-sc="g'+gi+'"'+(on?' checked':'')+'><span>All '+esc(g.name)+' ('+n+')'+(on&&ks.fold?'<span class="cnt2">· '+(ks.list.length-nx)+' ticked</span>':'')+'</span>'+(on?'<button type="button" class="lnk sm hs" data-hs="1" aria-expanded="'+!ks.fold+'">'+(ks.fold?'＋ Show':'− Hide')+'</button>':'')+'</label>';
         if(on&&!ks.fold)s+=onlyHtml()+
-          '<div class="tlh"><button type="button" class="vbtn tlall" id="'+P+'-gxall">'+(nx?'Select all':'Deselect all')+'</button></div>'+
+          '<div class="tlh gxh"><button type="button" class="vbtn tlall" id="'+P+'-gxall">'+(nx?'Select all':'Deselect all')+'</button></div>'+
           '<div class="gpl">'+ks.list.slice().sort(function(a,b){return placeIdx(a.place)-placeIdx(b.place)||noKey(a.no)-noKey(b.no)}).map(function(p){return '<div class="gpr">'+'<input type="checkbox" class="gxc" data-gx="'+p.id+'"'+(ks.gx[p.id]?'':' checked')+' aria-label="Include '+esc(p.name)+'">'+'<span class="num">'+esc(p.no||'–')+'</span><button type="button" class="gpn" data-open="'+p.id+'">'+nameHtml(p.name)+'</button>'+placeChipLight(p.place)+'</div>'}).join('')+'</div>';
         return s}).join('')+
         '';
@@ -2210,9 +2236,9 @@ function plantScope(P,onChange,editing,noun){noun=noun||'task';var LOGM=noun==='
   return {ks:ks,pickCount:pickCount,targets:targets,size:size,openGroup:openGroup};
 }
 function openTaskForm(id,preset){if(!needName())return;
-  var t=id?S.tasks[id]:null,v=t||preset||{},seas=(v.season||'').split(/,\s*/).filter(Boolean),P0=lps(v),MGK=!t&&v.__merge?v.__merge:null,LISTK=!!MGK||!!(t&&P0.length>1);
+  var t=id?S.tasks[id]:null,v=t||preset||{},seas=(v.season||'').split(/,\s*/).filter(Boolean),P0=grpItems(lps(v)),MGK=!t&&v.__merge?v.__merge:null,LISTK=false;
   push(t?'Edit task':(MGK?'Merge '+MGK.length+' tasks':'New task'),function(el){
-    el.innerHTML='<div class="fsec fs-plant">'+(MGK?'<div class="mbanner">Save replaces the '+MGK.length+' tasks with this one. Their logs move to it.'+(v.__diff&&v.__diff.length?' The ticked tasks have different '+v.__diff.join(', ').toLowerCase()+': check below (taken from the first one).':'')+'</div>':'')+'<div class="fs-h">Plants and places<span class="req" aria-hidden="true">*</span>'+infoBtn('Type a plant or a place. Tap the plant name to open its page. Tap elsewhere in the box to change it (delete the text to clear it). Drag ≡ to change the order.')+'</div>'+(LISTK?tickListHtml('k',P0)+'<div id="k-xp"></div><button type="button" class="lnk" id="k-addplant">＋ Add another plant</button>':firstBox('k',P0[0]))+'</div><div class="fsec fs-job"><div class="fs-h">Task</div><div id="k-facts"></div>'+
+    el.innerHTML='<div class="fsec fs-plant">'+(MGK?'<div class="mbanner">Save replaces the '+MGK.length+' tasks with this one. Their logs move to it.'+(v.__diff&&v.__diff.length?' The ticked tasks have different '+v.__diff.join(', ').toLowerCase()+': check below (taken from the first one).':'')+'</div>':'')+'<div class="fs-h">Plants and places<span class="req" aria-hidden="true">*</span>'+infoBtn('Type a plant or a place. Tap the box to change it (delete the text to clear it). Drag ≡ to change the order.')+'</div>'+(LISTK?tickListHtml('k',P0)+'<div id="k-xp"></div><button type="button" class="lnk" id="k-addplant">＋ Add another plant</button>':firstBox('k',P0[0]))+'</div><div class="fsec fs-job"><div class="fs-h">Task</div><div id="k-facts"></div>'+
     '<div class="two keep"><div class="field"><label for="k-task">Task<span class="req" aria-hidden="true">*</span></label><div id="k-jhost"></div><div class="errm" id="k-jerr" hidden>Choose a task to save</div><input type="hidden" id="k-task" value="'+esc(v.task||'')+'"></div>'+
     '<div class="field"><label for="k-month">Month</label><select class="select" id="k-month"><option value="0">Not scheduled</option>'+MON.slice(1).map(function(m,i){return '<option value="'+(i+1)+'"'+((v.month|0)===i+1?' selected':'')+'>'+m+'</option>'}).join('')+'</select></div></div>'+
     '<div class="two keep"><div class="field"><label for="k-rep">Repeats</label><select class="select" id="k-rep">'+[[1,'Every year'],[2,'Every 2 years'],[3,'Every 3 years'],[5,'Every 5 years'],[0,'Once only'],[-1,'Chosen years…']].map(function(r){return '<option value="'+r[0]+'"'+(((v.repeat==null&&!t)?0:repOf(v))===r[0]?' selected':'')+'>'+r[1]+'</option>'}).join('')+'</select></div>'+
@@ -2226,9 +2252,9 @@ function openTaskForm(id,preset){if(!needName())return;
     '<div class="acts">'+(t?'<button class="btn danger" id="k-del">Delete</button>':'')+'<button class="btn primary" id="k-save">'+(MGK?'Save merged task':'Save')+'</button></div>';
     var FI=0;
     function kFacts(){var box=$('#k-facts');if(!box)return;var src=LISTK?$$('[data-mp]',el).map(function(c){return P0[+c.dataset.mp]}):(typeof kTargets==='function'&&main?kTargets():[pickerVals('k')]),names=[];
-      (src.length?src:[pickerVals('k')]).forEach(function(x){if(!x||!x.name)return;var nm=isAllItem(x)?((coveredBy(x)[0]||{}).name||''):x.name;if(nm&&factsBox(nm)&&names.indexOf(nm)<0)names.push(nm)});
+      (src.length?src:[pickerVals('k')]).forEach(function(x){if(!x||!x.name)return;/* P3: a group steps through every plant in it that has facts */(isAllItem(x)?coveredBy(x).map(function(p){return p.name}):[x.name]).forEach(function(nm){if(nm&&factsBox(nm)&&names.indexOf(nm)<0)names.push(nm)})});
       if(FI>=names.length)FI=0;var nm0=names[FI],b=nm0?factsBox(nm0):null;
-      var nav=names.length>1?'<div class="pfnav"><button type="button" data-fi="-1" aria-label="Previous plant"'+(FI?'':' disabled')+'>‹</button><span class="pfn">'+latinHtml(nm0)+' <span class="r-sub">· '+(FI+1)+' of '+names.length+'</span></span><button type="button" data-fi="1" aria-label="Next plant"'+(FI<names.length-1?'':' disabled')+'>›</button></div>':'';
+      var nav=names.length>1?'<div class="pfnav"><button type="button" data-fi="-1" aria-label="Previous plant"'+(FI?'':' disabled')+'>‹</button><span class="pfn">'+latinHtml(nm0)+' <span class="r-sub">· '+(FI+1)+' of '+names.length+'</span></span><button type="button" data-fi="1" aria-label="Next plant"'+(FI<names.length-1?'':' disabled')+'>›</button></div>':(nm0?'<div class="pfnav one"><span class="pfn">'+latinHtml(nm0)+'</span></div>':'');
       box.innerHTML=b?'<details class="fold2 kfacts" data-fk="k-facts"'+(FOLD['k-facts']===false?'':' open')+'><summary><h3><span class="ftl"><span class="chev" aria-hidden="true"></span><span>'+b.title+(b.sub?'<span class="hsub">'+b.sub+'</span>':'')+'</span></span></h3></summary>'+b.box.replace('<div class="pfbox">','<div class="pfbox">'+nav)+'</details>':'';wireFolds(box);
       $$('[data-fi]',box).forEach(function(x){x.onclick=function(e){e.preventDefault();FI=Math.max(0,Math.min(names.length-1,FI+(+x.dataset.fi)));kFacts()}})}
     var main=LISTK?null:plantScope('k',function(){if(window.updSave)window.updSave();kFacts()},!!t),ks=main?main.ks:{mode:'plant',gx:{}},pickCount=main?main.pickCount:function(){return 0};
@@ -2269,8 +2295,8 @@ function openTaskForm(id,preset){if(!needName())return;
     window.updSave=function(){var b=$('#k-save');if(!b)return;var ku=kUnits(),ii=itemsInfo(ku.T||[]);ii.ticked=kTicked();svaDraw('k',ku.plain,'task',KSV,function(v2){KSV=v2;window.updSave()},ii);kFacts();
       var n=Math.max(ku.units.length,1)*(1+(kxj?kxj.count():0));b.textContent=MGK?'Save merged task':(n>1?'Save '+n+' tasks':'Save')};
     kxp=extraPlants($('#k-xp'),$('#k-addplant'),window.updSave,true,'task');
-    if(!LISTK){kxp.wireMain('k',main);if(!t&&P0[0]&&isAllItem(P0[0]))main.openGroup(P0[0].name,P0[0].place,true)}
-    if(!t&&!LISTK)P0.slice(1).forEach(function(x){kxp.add(x)});
+    if(!LISTK){kxp.wireMain('k',main);if(P0[0]&&isAllItem(P0[0])){if(!(t&&P0.length===1&&!P0[0].__keep))main.openGroup(P0[0].name,P0[0].place,true);applyKeep(main,P0[0])}}
+    if(!LISTK)P0.slice(1).forEach(function(x){applyKeep(kxp.add(x),x)});
     kxj=extraJobs($('#k-xj'),$('#k-addjob'),'task',window.updSave);
     window.updSave();
     if(t)$('#k-dup').onclick=function(){var src={place:t.place,no:t.no,name:t.name,plants:t.plants,task:t.task,tasks:t.tasks,month:t.month,repeat:t.repeat,season:t.season,details:t.details,startYear:t.startYear,years:t.years};pop();setTimeout(function(){openTaskForm(null,src)},50)};
@@ -2837,11 +2863,11 @@ function viewMore(){
   '<p><b>Top buttons</b>: Overdue, the month with ‹ › (only that month’s tasks), Attention and Not sched. (open or close those two boxes at the top). Tap a button again to go back.</p>'+
   '<p><b>Filters</b>: Open / Done / All next to the search, place and task boxes, then grouping. “Jan → Dec ⇅” flips the month order. Collapse all folds every group.</p>'+
   '<p><b>New task</b>: in “Plants and places”, type a plant or a place. A place shows first with its plants under it (“+ N more: show all” lists them all); picking the place alone makes a whole-place task. Type a place and a plant together, e.g. “east rill iris”, to find that plant in that place. Typing a genus (e.g. Rosa) also offers “ROSA all”. Add more plants or more tasks: every combination is saved, e.g. 2 plants × 2 tasks = 4 tasks, and Save says how many. Plant facts (from the RHS) show at the top of the Task card; tap the heading to fold them. “Season (your decision)” is your own choice: “＋ Show” opens the seasons.</p>'+
-  '<p><b>Save as</b>: with several plants in one form, choose “One task for all plants” or “Separate tasks”, and for logs “One log entry for all plants” or “Separate log entries”. A plant group is always one task. Edit forms work exactly like New ones (add plants, link by plant group, Save as), plus Duplicate and Delete. An entry with several plants shows them as one ticked list: untick a plant to take it out; “Deselect all / Select all” sits above the list.</p>'+
+  '<p><b>Save as</b>: with several plants in one form, choose “One task for all plants” or “Separate tasks”, and for logs “One log entry for all plants” or “Separate log entries”. A plant group is always one task. Edit and Merge forms look and work exactly like New ones: every plant in its own box (add plants, link by plant group, Save as), plus Duplicate and Delete. Plants ticked from a group come back as that group with the same plants ticked. “+ Log” on a planned task shows the task’s items as one ticked list instead: untick what was not done; “Deselect all” sits on the left, “≡ Reorder” on the right.</p>'+
   '<p><b>No plant</b>: for a general job, tap the plant box and choose “No plant” at the top of the list.</p>'+
   '<p><b>First year</b>: a task counts from the year it was first planned; years before that never show it as open.</p>'+
   '<p><b>Group tasks</b> <span class="gname latin">ROSA<span class="gall">all</span></span>: one task for many plants: a whole genus, or one kind everywhere (FUCHSIA \'Riccartonii\'). “Only in [place]” limits it to one place. Ticking “All ROSA (11)” shows its plants with tick boxes: untick any not included (or not done, in a log); “− Hide” folds the list, “＋ Show” opens it. New matching plants join automatically. On cards, “CANNA [all] ▸ 2 plants” opens the plants it covers; plants ticked from a group show under the group name, e.g. “ROSA [2 plants]”.</p>'+
-  '<p><b>Plants and places in a form</b>: every plant sits in its own box (Plant 1, Plant 2 …). Tap a picked box to change it: the wording stays, so a slip never clears it; delete the text to clear it. To change the order, tap “≡ Reorder”: a handle appears on the right of each box or row; press it and drag; tap “✓ Done” when finished. The bin on a box removes that plant. Picking a group from the search (e.g. FICUS all) ticks its group line. A group with some plants unticked reads “WISTERIA [4 plants]”. “Save as” counts items: a group counts as one; “One task for all 6 items” makes one task. With several plants, Plant facts shows one plant at a time: ‹ › steps through them. “Also add it to the Plan?” works for entries with several plants too. Under “Logs for this task”, “2 of 6 items” says how much of the task that entry covered. In the Log, Newest first goes by the last day of an entry. In a merge, each note starts with the plant it came from.</p><p><b>Entries with several plants</b>: a grey count says what the entry holds (“3 items”, “2 plants”, “2 places”). In a list grouped by place, genus or task, an entry shows once in each group it belongs to, with only that group’s plants; “also Planting” names its other job. A group like CANNA [all] shows under every place where its plants grow (“▸ 1 of 3 plants” = the ones in that place); with a place filter on, cards show only that place’s plants. A plant simply named “Rosa” is a plant, not a group: only groups you make get the dashed “all”. The bin removes a line (time line, another task, an added plant); ✕ clears a box.</p>'+
+  '<p><b>Plants and places in a form</b>: every plant sits in its own box (Plant 1, Plant 2 …). Tap a picked box (anywhere, the name too) to change it: the wording stays, so a slip never clears it; delete the text to clear it. To change the order, tap “≡ Reorder”: a handle appears on the right of each box or row; press it and drag; tap “✓ Done” when finished. The bin on a box removes that plant. Picking a group from the search (e.g. FICUS all) ticks its group line. A group with some plants unticked reads “WISTERIA [4 plants]”. “Save as” counts items: a group counts as one; “One task for all 6 items” makes one task. Plant facts always names its plant; with several plants or a group it shows one plant at a time and ‹ › steps through every plant that has facts. “Also add it to the Plan?” works for entries with several plants too. Under “Logs for this task”, “2 of 6 items” says how much of the task that entry covered (no “✓ Planned” there: they all are). In log lists the date has its own column; a long date wraps and “✓ Planned” sits under it. In the Log, Newest first goes by the last day of an entry. In a merge, each note starts with the plant it came from.</p><p><b>Entries with several plants</b>: a grey count says what the entry holds (“3 items”, “2 plants”, “2 places”). In a list grouped by place, genus or task, an entry shows once in each group it belongs to, with only that group’s plants; “also Planting” names its other job. A group like CANNA [all] shows under every place where its plants grow (“▸ 1 of 3 plants” = the ones in that place); with a place filter on, cards show only that place’s plants. A plant simply named “Rosa” is a plant, not a group: only groups you make get the dashed “all”. The bin removes a line (time line, another task, an added plant); ✕ clears a box.</p>'+
   '<h4>Log</h4>'+
   '<p><b>New log</b>: fields marked <span class="req">*</span> must be filled in; the rest can be left empty. Tap the “Date done” box to open the calendar: tap days to add or remove them, or slide across days to pick a run; “Today” jumps to today. All the days stay in one entry (shown like “13, 15–18 Jul 2026”). Plants added with “＋ Add another plant” are saved together as ONE entry, shown in the Log as “ROSA [3 plants]” or “[5 plants]” with the names under it; searching any of its plants, or filtering by any of its places, finds it. Tap “Job done” to choose one job or several done together (shown “Watering +1”).</p>'+
   '<p><b>Time</b>: one line per group of workers, “2 people × 2 h”; “＋ Add more people” adds a line (e.g. 1 more person for 1 h). An empty people box counts as 1. The total is worked out for you; empty boxes save as “No time given”.</p>'+
