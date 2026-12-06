@@ -699,6 +699,10 @@ input[type=search]::-webkit-search-cancel-button{-webkit-appearance:none;display
 .atth .cnt{font-size:12px;color:color-mix(in srgb,var(--muted) 85%,transparent);font-weight:400;background:color-mix(in srgb,var(--muted) 7%,transparent);border-radius:999px;padding:0 6px;min-width:20px;text-align:center;line-height:1.6;margin-left:auto;letter-spacing:0;font-variant-numeric:tabular-nums}
 .dgrid{touch-action:pan-y}
 .card .lrow2~.lrow{margin-left:38px}.lrow2 .lchip,.lrow .lchip{flex:0 0 auto;max-width:52%}.lrow2 .lchip .pl,.lrow .lchip .pl{white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:normal;line-height:1.25;padding-top:1px;padding-bottom:1px}
+/* P50: a place tag on a card wraps at most 2 lines, then … (tap still opens the place page) */
+.lrow2 .lchip .pl,.lrow .lchip .pl{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden}
+/* P48: on Plan and Log (and every task / log card) numbers are left-aligned, so rows without a number share the left edge; plant lists keep right-aligned */
+.idrow .num,body[data-tab=plan] #app .num,body[data-tab=log] #app .num{text-align:left!important}
 .top .bar{row-gap:0}.top .bar>*{margin-bottom:8px}.top .bar>.brk{margin:0}.top .vbar{margin-top:0}
 .top .bar:has(.fseg) .sbox,.top .bar:has(.fseg)>.xwrap{flex:1 1 0%;min-width:0}.top .bar>.fseg{flex:none}
 .top .sbox .input,.top .bar .xwrap>.input,#qq,#lq,#pq{border:1.5px solid color-mix(in srgb,var(--ink) 45%,transparent);padding-left:38px;padding-right:40px}
@@ -837,6 +841,24 @@ body.ro [data-fk=p-plan],body.ro [data-fk=p-log],body.ro [data-fk=pl-tasks],body
 .fapp1.open{white-space:normal}
 .pff .pfck{margin:4px 0 10px;color:var(--ink);font-weight:600;font-size:14px}.pff .pfck input{accent-color:var(--leaf)}
 .pff .ydt{font-size:15px}.pff .ydh{font-size:13px;margin:4px 0 8px}
+:root{--pfr:#F3F8F1;--pfrb:#D9E8D5;--pfy:#FAF5EA;--pfyb:#E8DDC6}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--pfr:#16211A;--pfrb:#26372C;--pfy:#231F17;--pfyb:#3B3426}}
+:root[data-theme="dark"]{--pfr:#16211A;--pfrb:#26372C;--pfy:#231F17;--pfyb:#3B3426}
+.pff .ydt{display:block;font-size:15px;min-height:0;padding:0;line-height:1.4;text-align:left}
+.pff #f-ydt{margin:-2px 0 8px}
+.pff #f-rdt{margin:0 0 10px}
+.pff #f-yd:not([hidden]){margin-bottom:18px}
+.pff #f-yd .pfgrp{background:var(--pfy);border-color:var(--pfyb)}
+.pff #f-rw .pfgrp{background:var(--pfr);border-color:var(--pfrb)}
+.pff .two.pg3{grid-template-columns:minmax(0,1fr) minmax(0,2fr)}
+.pff textarea.pft{display:block;width:100%;min-height:0!important;resize:none;overflow:hidden;line-height:1.45;padding-top:10px;padding-bottom:10px;font-size:16px}
+.pff textarea.pft:placeholder-shown{white-space:nowrap;overflow:hidden}
+.pff textarea.pft::placeholder{text-overflow:ellipsis}
+.pff textarea.pft.clip{color:transparent;caret-color:var(--ink)}
+.pff .xwrap.pfw,.pff .field{position:relative}
+.pff .pfv{position:absolute;display:block;pointer-events:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--ink)}
+.pff .pfv:empty{display:none}
+.pff textarea.pft:focus~.pfv{display:none}
 .pfbox .pfs{display:block;padding-left:12px}
 
 /* P44 (update 20b): Plant facts card folds like 'Original note and Jekyll', closed at start; status on the title line */
@@ -1231,6 +1253,7 @@ function sheetDb(url){
   try{queue=JSON.parse(localStorage.getItem('hpl_queue')||'[]')}catch(e){}
   function saveQueue(){try{localStorage.setItem('hpl_queue',JSON.stringify(queue))}catch(e){}}
   function applyOp(d,op){
+    if(op.a==='setFact')return;
     var m=d[op.c]=d[op.c]||{};
     if(op.a==='set')m[op.id]=op.data;
     else if(op.a==='delete')delete m[op.id];
@@ -1248,7 +1271,7 @@ function sheetDb(url){
     flushing=true;status();
     function next(){
       if(!queue.length){flushing=false;status();return refresh()}
-      var op=queue[0],body=op.a==='setmany'?{action:'setmany',collection:op.c,items:op.items}:{action:op.a,collection:op.c,id:op.id,data:op.data};
+      var op=queue[0],body=op.a==='setFact'?{action:'setFact',name:op.name,fields:op.fields,editedBy:op.by}:op.a==='setmany'?{action:'setmany',collection:op.c,items:op.items}:{action:op.a,collection:op.c,id:op.id,data:op.data};
       return call(body,true).then(function(){queue.shift();lastErr='';saveQueue();status();return next()},function(e){
         var m=String((e&&e.message)||e);
         flushing=false;lastErr=m==='unauthorized'?'sign in again to send them':/fetch|network|load/i.test(m)?'no connection to the Sheet':'the Sheet did not answer ('+m.slice(0,40)+')';
@@ -1292,8 +1315,9 @@ function sheetDb(url){
     return Promise.resolve();
   }
   function write(col,id,data,action){return enqueue({a:action,c:col,id:id,data:data})}
+  function queueFact(name,fields,by){queue.push({a:'setFact',c:'',name:name,fields:fields,by:by});saveQueue();status();flush();return Promise.resolve()}
   function setMany(col,pairs){return enqueue({a:'setmany',c:col,items:pairs.map(function(p){return {id:p[0],data:p[1]}})})}
-  return {call:call,unlock:unlock,setMany:setMany,pending:function(){return queue.length},collection:function(col){return {
+  return {call:call,unlock:unlock,setMany:setMany,queueFact:queueFact,pending:function(){return queue.length},collection:function(col){return {
     doc:function(id){return {set:function(d){return write(col,id,d,'set')},delete:function(){return write(col,id,null,'delete')}}},
     onSnapshot:function(ok,err){(ls[col]=ls[col]||[]).push({ok:ok,err:err});if(saved[col]&&!cache[col]){cache[col]=saved[col];ls[col].seen=true;ok(snap(col))}start();refresh()}
   }}};
@@ -1726,25 +1750,39 @@ function needName(){return ROLE==='view'||askName()}
 var FPAL=[['crimson','#B0203F'],['red','#C8343A'],['magenta','#C2338A'],['pink','#E8A0B6'],['orange','#F0A030'],['apricot','#F2B27A'],['cream','#F3EBCF'],['white','#F4F4EE'],['yellow','#E9C93A'],['lime','#BFD45A'],['green','#9DBB7A'],['lilac','#C3A3DD'],['purple','#8E78D6'],['blue','#5F86D0'],['brown','#9A6A3E']];
 function pfMonths(id,on){return '<div class="fmon" id="'+id+'">'+'JFMAMJJASOND'.split('').map(function(x,i){return '<button type="button" data-mo="'+(i+1)+'" aria-label="'+MONFULL[i+1]+'" aria-pressed="'+((on||[]).indexOf(i+1)>=0)+'">'+x+'</button>'}).join('')+'</div>'}
 function pfF(lab,id,val,ph){return '<div class="field"><label for="'+id+'">'+lab+'</label><input class="input" id="'+id+'" value="'+esc(val||'')+'" placeholder="'+esc(ph||'')+'" autocomplete="off"></div>'}
+function pfT(lab,id,val,ph){return '<div class="field"><label for="'+id+'">'+lab+'</label><textarea class="input pft" id="'+id+'" rows="1" placeholder="'+esc(ph||'')+'" autocomplete="off">'+esc(val||'')+'</textarea></div>'}
 function pfBox(t,inner){return '<div class="pfgrp"><div class="pfgh">'+t+'</div>'+inner+'</div>'}
-function ffHtml(v){var m=myFF(v.name||'')||{c:'',hex:'',m:[]},f=FACTS[norm(v.name||'')]||{},open=!!myFF(v.name||'');
+function ffHtml(v){var m=myFF(v.name||'')||{c:'',hex:'',m:[]},f=FACTS[norm(v.name||'')]||{},open=false;
   var rhs=pfF('RHS link','f-rurl',f.url,'Paste the plant’s page from rhs.org.uk')+'<button type="button" class="fapp1" id="f-fapp" aria-expanded="false"></button>'+
-   pfBox('Flower','<div class="two"><div class="field"><label for="f-rcol">Flower colour</label><div class="fcw"><span class="fdotb" id="f-rdot" aria-hidden="true"></span><input class="input" id="f-rcol" value="'+esc(f.colour||'')+'" placeholder="e.g. deep pink" autocomplete="off"></div></div>'+pfF('Flower time','f-rfl',f.flower,'e.g. late summer')+'</div>'+
+   pfBox('Flower','<div class="two"><div class="field"><label for="f-rcol">Flower colour</label><div class="fcw"><span class="fdotb" id="f-rdot" aria-hidden="true"></span><input class="input" id="f-rcol" value="'+esc(f.colour||'')+'" placeholder="e.g. deep pink" autocomplete="off"></div></div>'+pfT('Flower time','f-rfl',f.flower,'e.g. summer')+'</div>'+
      '<div class="field"><label>Months in flower</label>'+pfMonths('f-rm',f.months)+'</div>')+
-   pfBox('Pruning',pfF('Pruning time','f-rpr',f.prune,'e.g. late winter')+'<div class="two">'+pfF('RHS pruning group','f-rgr',f.group,'e.g. 2')+pfF('Flowers on','f-ron',f.on,'e.g. new growth')+'</div>')+
-   pfBox('Propagation','<div class="two">'+pfF('Method','f-rpm',f.prop,'e.g. cuttings')+pfF('Time','f-rpt',f.propt,'e.g. summer')+'</div>')+
+   pfBox('Pruning',pfT('Pruning time','f-rpr',f.prune,'e.g. late winter')+'<div class="two pg3">'+pfT('Pruning group','f-rgr',f.group,'e.g. 2')+pfT('Flowers on','f-ron',f.on,'e.g. new growth')+'</div>')+
+   pfBox('Propagation',pfT('Method','f-rpm',f.prop,'e.g. cuttings')+pfT('Time','f-rpt',f.propt,'e.g. summer'))+
    '<label class="finq pfck"><span>Checked against the RHS?</span><input type="checkbox" id="f-rck"'+(f.checked?' checked':'')+'></label>';
   var yd='<div class="two"><div class="field"><label for="f-fcol">Flower colour'+infoBtn('Type the colour in words, e.g. deep pink. The dot takes its colour from the first colour word it knows. Tap the dot to pick a colour yourself. Your colour and months come before the RHS ones in In flower.')+'</label>'+
    '<div class="fcw"><button type="button" class="fdotb" id="f-fdot" aria-label="Pick a colour" aria-expanded="false"></button><input class="input" id="f-fcol" value="'+esc(m.c||'')+'" placeholder="e.g. deep pink" autocomplete="off"></div>'+
-   '<div class="r-sub fch" id="f-fch" hidden>Colour not recognised. Tap the dot to pick one.</div></div>'+pfF('Flower time','f-yfl',m.t,'e.g. late summer')+'</div>'+
+   '<div class="r-sub fch" id="f-fch" hidden>Colour not recognised. Tap the dot to pick one.</div></div>'+pfT('Flower time','f-yfl',m.t,'e.g. summer')+'</div>'+
    '<div class="pal fpal" id="f-fpal" hidden>'+FPAL.map(function(c){return '<button type="button" class="pb" data-fh="'+c[1]+'" style="--dc:'+c[1]+'" aria-label="'+c[0]+'" title="'+c[0]+'"></button>'}).join('')+'<label class="pb pcustom" title="Any colour" aria-label="Any colour"><input type="color" id="f-fcc" value="#E8A0B6"></label><div style="flex-basis:100%"><button type="button" class="lnk sm" id="f-fauto" style="font-weight:400">Use the colour from the words</button></div></div>';
   var ydb=pfBox('Flower',yd+'<div class="field"><label>Months in flower</label><div class="fmon" id="f-fm">'+'JFMAMJJASOND'.split('').map(function(x,i){return '<button type="button" data-fm="'+(i+1)+'" aria-label="'+MONFULL[i+1]+'" aria-pressed="'+((m.m||[]).indexOf(i+1)>=0)+'">'+x+'</button>'}).join('')+'</div></div>')+
-   pfBox('Pruning',pfF('Pruning time','f-ypr',m.p,'e.g. cut back hard in March')+'<div class="two">'+pfF('Pruning group','f-ygr',m.g,'e.g. 2')+pfF('Flowers on','f-yon',m.on,'e.g. new growth')+'</div>')+
-   pfBox('Propagation','<div class="two">'+pfF('Method','f-ypm',m.pr,'e.g. cuttings')+pfF('Time','f-ypt',m.pt,'e.g. summer')+'</div>');
+   pfBox('Pruning',pfT('Pruning time','f-ypr',m.p,'e.g. cut back hard in March')+'<div class="two pg3">'+pfT('Pruning group','f-ygr',m.g,'e.g. 2')+pfT('Flowers on','f-yon',m.on,'e.g. new growth')+'</div>')+
+   pfBox('Propagation',pfT('Method','f-ypm',m.pr,'e.g. cuttings')+pfT('Time','f-ypt',m.pt,'e.g. summer'));
   var has=f&&Object.keys(f).length;
-  return '<details class="fsec fs-plant fold pff"><summary class="fs-h"><span class="ftl"><span class="chev" aria-hidden="true"></span>Plant facts (RHS)</span><span class="hsub" id="f-rst">'+(has?(f.checked?'Checked':'Not checked yet'):'')+'</span></summary>'+rhs+
+  return '<details class="fsec fs-plant fold pff"><summary class="fs-h"><span class="ftl"><span class="chev" aria-hidden="true"></span>Plant facts (RHS)</span><span class="hsub" id="f-rst">'+(has?(f.checked?'Checked':'Not checked yet'):'')+'</span></summary>'+
    '<button type="button" class="lnk ydt" id="f-ydt" aria-expanded="'+open+'">'+(open?'▾ Or your decision':'＋ Or your decision')+'</button>'+
-   '<div id="f-yd"'+(open?'':' hidden')+'><div class="r-sub ydh">Shown next to the RHS facts. Your colour and months also set In flower.</div>'+ydb+'</div></details>'}
+   '<div id="f-yd"'+(open?'':' hidden')+'>'+ydb+'</div>'+
+   '<button type="button" class="lnk ydt" id="f-rdt" aria-expanded="true">▾ From the RHS</button><div id="f-rw">'+rhs+'</div></details>'}
+/* P49: plant-facts fields show one line with … ; tapped, the box grows to the whole text; back to one line after */
+function pftOne(ta){var cs=getComputedStyle(ta);return Math.round(parseFloat(cs.lineHeight)+parseFloat(cs.paddingTop)+parseFloat(cs.paddingBottom)+parseFloat(cs.borderTopWidth)+parseFloat(cs.borderBottomWidth))}
+function pftFit(ta){var w=ta.parentNode,o=null;$$('.pfv',ta.closest('.field')||w).forEach(function(x){if(x.parentNode===w)o=x;else x.remove()});if(!o){o=document.createElement('span');o.className='pfv';o.setAttribute('aria-hidden','true');w.appendChild(o)}
+  var foc=document.activeElement===ta,one=pftOne(ta);ta.style.height=one+'px';var long=ta.scrollHeight>one+1;
+  if(foc){ta.style.height='auto';ta.style.height=Math.max(one,ta.scrollHeight+(ta.offsetHeight-ta.clientHeight))+'px';ta.classList.remove('clip')}
+  else{ta.classList.toggle('clip',long);o.textContent=long?ta.value:'';if(long){var c=getComputedStyle(ta),n=function(k){return parseFloat(c[k])||0};o.style.font=c.font;o.style.lineHeight=c.lineHeight;o.style.left=(ta.offsetLeft+n('borderLeftWidth')+n('paddingLeft'))+'px';o.style.top=(ta.offsetTop+n('borderTopWidth')+n('paddingTop'))+'px';o.style.width=Math.max(0,ta.clientWidth-n('paddingLeft')-n('paddingRight'))+'px'}}}
+function pftSync(root){$$('textarea.pft',root||document).forEach(function(ta){if(ta.offsetParent)pftFit(ta)})}
+function pftWire(root){$$('textarea.pft',root).forEach(function(ta){if(ta.dataset.pw)return;ta.dataset.pw='1';
+  ta.addEventListener('input',function(){if(/\n/.test(ta.value)){var p=ta.selectionStart;ta.value=ta.value.replace(/\s*\n+\s*/g,' ');try{ta.setSelectionRange(p,p)}catch(e){}}pftFit(ta)});
+  ta.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();ta.blur()}});
+  ta.addEventListener('focus',function(){pftFit(ta)});ta.addEventListener('blur',function(){setTimeout(function(){if(document.activeElement!==ta)pftFit(ta)},220)})});
+  requestAnimationFrame(function(){pftSync(root)});setTimeout(function(){pftSync(root)},120)}
 function ffWire(v){var m=myFF(v.name||'')||{},st={c:m.c||'',hex:m.hex||'',m:(m.m||[]).slice()};
   function draw(){var h=st.hex||fcolor(st.c),d=$('#f-fdot');if(!d)return;d.style.background=h||'#C9CEC9';$('#f-fch').hidden=!(st.c.trim()&&!h);$('#f-fm').style.setProperty('--fmc',h&&['#F4F4EE','#F3EBCF'].indexOf(h)<0?h:'#9DBB7A');
     $$('#f-fpal [data-fh]').forEach(function(b){b.style.boxShadow=b.dataset.fh===st.hex?'0 0 0 2px var(--surface),0 0 0 4px var(--ink)':''});$('#f-fauto').hidden=!st.hex;
@@ -1761,9 +1799,11 @@ function ffWire(v){var m=myFF(v.name||'')||{},st={c:m.c||'',hex:m.hex||'',m:(m.m
   $('#f-fapp').onclick=function(){var o=this.getAttribute('aria-expanded')!=='true';this.setAttribute('aria-expanded',String(o));this.classList.toggle('open',o);draw()};
   $('#f-rcol').addEventListener('input',draw);
   $$('#f-rm [data-mo]').forEach(function(b){b.onclick=function(){b.setAttribute('aria-pressed',String(b.getAttribute('aria-pressed')!=='true'))}});
-  $('#f-ydt').onclick=function(){var y=$('#f-yd'),o=y.hidden;y.hidden=!o;this.setAttribute('aria-expanded',String(o));this.textContent=(o?'▾':'＋')+' Or your decision'};
+  $('#f-ydt').onclick=function(){var y=$('#f-yd'),o=y.hidden;y.hidden=!o;this.setAttribute('aria-expanded',String(o));this.textContent=(o?'▾':'＋')+' Or your decision';if(o)pftSync(y)};
+  $('#f-rdt').onclick=function(){var y=$('#f-rw'),o=y.hidden;y.hidden=!o;this.setAttribute('aria-expanded',String(o));this.textContent=(o?'▾':'▸')+' From the RHS';if(o)pftSync(y)};
+  pftWire($('.pff'));
   var RF=['f-rurl','f-rcol','f-rfl','f-rpr','f-rgr','f-ron','f-rpm','f-rpt'],rTouched=false;RF.forEach(function(id){$('#'+id).addEventListener('input',function(){rTouched=true})});$('#f-rck').addEventListener('change',function(){rTouched=true;$('#f-rst').textContent=this.checked?'Checked':'Not checked yet'});
-  $('#f-name').addEventListener('change',function(){if(rTouched)return;var f=FACTS[norm(this.value)]||{};var mp={'f-rurl':f.url,'f-rcol':f.colour,'f-rfl':f.flower,'f-rpr':f.prune,'f-rgr':f.group,'f-ron':f.on,'f-rpm':f.prop,'f-rpt':f.propt};Object.keys(mp).forEach(function(k){$('#'+k).value=mp[k]||''});$('#f-rck').checked=!!f.checked;$('#f-rst').textContent=Object.keys(f).length?(f.checked?'Checked':'Not checked yet'):'';$$('#f-rm [data-mo]').forEach(function(b){b.setAttribute('aria-pressed',String((f.months||[]).indexOf(+b.dataset.mo)>=0))});draw()});
+  $('#f-name').addEventListener('change',function(){if(rTouched)return;var f=FACTS[norm(this.value)]||{};var mp={'f-rurl':f.url,'f-rcol':f.colour,'f-rfl':f.flower,'f-rpr':f.prune,'f-rgr':f.group,'f-ron':f.on,'f-rpm':f.prop,'f-rpt':f.propt};Object.keys(mp).forEach(function(k){$('#'+k).value=mp[k]||''});pftSync($('.pff'));$('#f-rck').checked=!!f.checked;$('#f-rst').textContent=Object.keys(f).length?(f.checked?'Checked':'Not checked yet'):'';$$('#f-rm [data-mo]').forEach(function(b){b.setAttribute('aria-pressed',String((f.months||[]).indexOf(+b.dataset.mo)>=0))});draw()});
   draw();return st}
 /* P38: the RHS part of the card, as fields for the 'plant facts' tab; only the fields that changed are sent */
 function rhsForm(){var ms=$$('#f-rm [data-mo]').filter(function(b){return b.getAttribute('aria-pressed')==='true'}).map(function(b){return MON[+b.dataset.mo]});
@@ -1771,10 +1811,9 @@ function rhsForm(){var ms=$$('#f-rm [data-mo]').filter(function(b){return b.getA
 async function saveFacts(name,nf){var o=FACTS[norm(name)]||{},om=(o.months||[]).map(function(i){return MON[i]}).join(', '),ch={};
   [['url','url'],['colour','colour'],['flower','flower'],['prune','prune'],['group','group'],['on','on'],['prop','prop'],['propt','propt']].forEach(function(k){if((o[k[1]]||'')!==nf[k[0]])ch[k[0]]=nf[k[0]]});
   if(om!==nf.months)ch.months=nf.months;if(!!o.checked!==nf.checked)ch.checked=nf.checked;if(!Object.keys(ch).length)return true;
-  try{if(!(db&&db.call))throw new Error('offline');var r=await db.call({action:'setFact',name:name,fields:ch,editedBy:EDITOR||''},true);if(r&&r.error)throw new Error(r.error);
-    var row={'Botanical name (app)':name,'Flowering (RHS words)':nf.flower,'Months (for the bar)':nf.months,'Flower colour':nf.colour,'Pruning time':nf.prune,'RHS pruning group':nf.group,'Flowers on':nf.on,'Propagation method':nf.prop,'Propagation time':nf.propt,'RHS link':nf.url,'Check ✓':nf.checked?'TRUE':''};
-    FACTS[norm(name)]=factFromRow(row);try{localStorage.setItem('hpl_facts',JSON.stringify(FACTS))}catch(e){}return true}
-  catch(e){toast('Plant facts not saved: they need a connection. The rest is saved.');return false}}
+  var row={'Botanical name (app)':name,'Flowering (RHS words)':nf.flower,'Months (for the bar)':nf.months,'Flower colour':nf.colour,'Pruning time':nf.prune,'RHS pruning group':nf.group,'Flowers on':nf.on,'Propagation method':nf.prop,'Propagation time':nf.propt,'RHS link':nf.url,'Check ✓':nf.checked?'TRUE':''};
+  FACTS[norm(name)]=factFromRow(row);try{localStorage.setItem('hpl_facts',JSON.stringify(FACTS))}catch(e){}
+  if(db&&db.queueFact)await db.queueFact(name,ch,EDITOR||'');return true}
 function openPlantForm(id,preset){if(!needName())return;
   var p=id?plantById(id):null,v=p||preset||{};
   var FN=FOCUSNOTES;FOCUSNOTES=false;
@@ -2954,7 +2993,7 @@ function exportXlsx(btn){
   function ckc(p){var c=p.check;if(!c)return ['',''];return [(c.st==='missing'?'Missing':c.st==='unsure'?'Unsure':'Here')+(c.at?' · '+fmtDate(new Date(c.at).toISOString().slice(0,10)):''),c.note||'']}
   /* X1: the person downloading gets only THEIR OWN My note column; nobody else's notes ever leave the Sheet */
   var myc=hasMy()&&MYN&&Object.keys(MYN).some(function(k){return MYN[k]&&MYN[k].text});
-  var plants=[['Place','Number','BOTANICAL NAME','Gardening NOTES','COMMON NAME','PLANT SPECIFIED BY JEKYLL','NOTE','Still there?','Still there? note','Flower colour (your decision)','Flowering months (your decision)'].concat(myc?['My note ('+EDITOR+', private)']:[],['Last edited by','Last edited'])].concat(PLANTS.map(function(p){return [p.place,p.no,p.name,p.notes,p.common,p.jekyll,p.tag].concat(ckc(p),(function(){var f=myFF(p.name);return f?[f.c||'',monthsTxt(f.m)]:['','']})(),myc?[(MYN[p.id]&&MYN[p.id].text)||'']:[],eb(S.edits[p.id]))}));
+  var plants=[['Place','Number','BOTANICAL NAME','Gardening NOTES','COMMON NAME','PLANT SPECIFIED BY JEKYLL','NOTE','Still there?','Still there? note','Flower colour (your decision)','Flowering months (your decision)','Flower time (your decision)','Pruning time (your decision)','Pruning group (your decision)','Flowers on (your decision)','Propagation method (your decision)','Propagation time (your decision)','Your decision edited'].concat(myc?['My note ('+EDITOR+', private)']:[],['Last edited by','Last edited'])].concat(PLANTS.map(function(p){return [p.place,p.no,p.name,p.notes,p.common,p.jekyll,p.tag].concat(ckc(p),(function(){var f=myFF(p.name);return f?[f.c||'',monthsTxt(f.m),f.t||'',f.p||'',f.g||'',f.on||'',f.pr||'',f.pt||'',[f.by||'',f.at?fmtDate(new Date(f.at).toISOString().slice(0,10)):''].filter(Boolean).join(' · ')]:['','','','','','','','','']})(),myc?[(MYN[p.id]&&MYN[p.id].text)||'']:[],eb(S.edits[p.id]))}));
   /* X2: a short Task ID in both tabs, so a log's planned task can be found in Garden Planner */
   var TID={},tn=0;Object.keys(S.tasks).forEach(function(i){TID[i]='T'+(++tn)});
   var plan=[['Place','Plan No.','BOTANICAL NAME','Assigned Month','Garden Task','Season','Garden Task details','Repeats','First year','Done in (year: date)','Task ID','Last edited by','Last edited']].concat([].concat.apply([],Object.keys(S.tasks).map(function(i){var t0=S.tasks[i];return lps(t0).map(function(pp){var t=Object.assign({},t0,{place:pp.place,no:pp.no,name:pp.name}),d=t.doneBy||{};return [t.place,t.no,t.name,t.month?MON[t.month]:'',tjobs(t).join(' + '),t.season,t.details,repLabel(t),t.startYear||'',Object.keys(d).sort().map(function(y){return y+': '+(d[y]&&d[y].date||'done')}).join('; '),TID[i]].concat(eb(t))})})));
@@ -3003,7 +3042,7 @@ function viewMore(){
   '<p><b>Place page</b>: plant count, open tasks, the latest logs (“See all” opens the Plan or Log for that place), a place note, and + Task, + Log and View plants.</p>'+
   '<p><b>Maps</b>: the pin (and “Open map of …” on the plant page) opens the map file in Google Drive, in its own page, so you can switch between map and app. “View here” on the plant page shows the app’s own copy instead: pinch to zoom, Close takes you back, and a map you have opened there also works without signal.</p>'+
   '<p><b>In flower</b>: tap one or more seasons. List shows each plant with a dot in its flower colour, the colour and when it flowers; Calendar shows the months it flowers as a bar in the flower colour (white flowers as outlined squares). Group by place or genus as usual. The facts come from the RHS website and are marked “not checked yet” until they have been checked. Your own flower colour and months (Edit plant > Plant facts > Or your decision) come first; they apply to every plant with that botanical name.</p>'+
-  '<p><b>Plant facts</b>: on the plant page, when it flowers, when to prune and how to propagate, from the RHS. “RHS page” opens the plant’s page on the RHS website. Edit plant > Plant facts (RHS): change any fact, paste the RHS link, and tick “Checked against the RHS?” once checked (then “Not checked yet” goes). “＋ Or your decision” holds your own version; the plant page shows it next to the RHS one. Facts apply to every plant with the same botanical name.</p>'+
+  '<p><b>Plant facts</b>: on the plant page, when it flowers, when to prune and how to propagate, from the RHS. “RHS page” opens the plant’s page on the RHS website. Edit plant > Plant facts (RHS): change any fact, paste the RHS link, and tick “Checked against the RHS?” once checked (then “Not checked yet” goes). “＋ Or your decision” (at the top, cream boxes) holds your own version; the plant page shows it next to the RHS one. “From the RHS” (green boxes) folds and opens on its own. A long fact shows one line with “…”: tap it to see and edit the whole text. Facts apply to every plant with the same botanical name. Changes made without a signal are kept on the phone and sent when it’s back online.</p>'+
   '<p><b>New plant</b>: pick an existing place (new places are added in More > Edit places). Plants outside the original plan are numbered N plus a number, e.g. N27; the grey number is the next free one.</p>'+
   '<h4>Plan</h4>'+
   '<p><b>Year</b>: ‹ › change the year. “All years” shows every year; tap it again (or the year) to go back. Hold the year to type any year. Each year is ticked off on its own.</p>'+
@@ -3108,13 +3147,13 @@ window.addEventListener('scroll',function(){
   if(Math.abs(dy)>6)SC.last=y;
 },{passive:true});
 /* F16/F19: a small ✕ inside one-line text and search boxes */
-function addClears(root){$$('input.input',root||document).forEach(function(i){if(i.dataset.xc||!/^(text|search)$/.test(i.type||'text')||i.closest('.crow,.selp,.pick,.dch')||/-(no|name)$/.test(i.id)&&i.id!=='f-name'||i.id==='f-no'||i.classList.contains('yin'))return;
+function addClears(root){$$('input.input,textarea.pft',root||document).forEach(function(i){if(i.dataset.xc||!(i.tagName==='TEXTAREA'||/^(text|search)$/.test(i.type||'text'))||i.closest('.crow,.selp,.pick,.dch')||/-(no|name)$/.test(i.id)&&i.id!=='f-name'||i.id==='f-no'||i.classList.contains('yin'))return;
   if(!(i.id==='pq'||i.id==='qq'||i.id==='lq'||i.closest('#sBody')))return;
   i.dataset.xc='1';var w=document.createElement('span');w.className='xwrap'+(i.classList.contains('grow')?' grow':'');i.parentNode.insertBefore(w,i);w.appendChild(i);
   var b=document.createElement('button');b.type='button';b.className='xclr';b.setAttribute('aria-label','Clear');b.textContent='✕';w.appendChild(b);
-  function sync(){b.hidden=!i.value}sync();i.addEventListener('input',sync);
+  function sync(){b.hidden=!i.value}sync();i.addEventListener('input',sync);if(i.tagName==='TEXTAREA'){i.addEventListener('blur',sync);w.classList.add('pfw')}
   b.onmousedown=function(e){e.preventDefault()};b.onclick=function(){i.value='';i.dispatchEvent(new Event('input',{bubbles:true}));i.dispatchEvent(new Event('change',{bubbles:true}));sync();i.focus()}})}
-function renderAll(){saveView();
+function renderAll(){saveView();try{document.body.dataset.tab=S.tab}catch(e){}
   applyRole();drawTabs();
   document.body.classList.remove('flmode');
   var app=$('#app');
